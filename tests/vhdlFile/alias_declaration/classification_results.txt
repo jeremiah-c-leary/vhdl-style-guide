@@ -207,13 +207,25 @@
 24 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-25 | begin
-<class 'vsg.token.architecture_body.begin_keyword'>
+25 |   alias procedure_alias is no_port_procedure [];
+<class 'vsg.token.alias_declaration.alias_keyword'>
+<class 'vsg.token.alias_declaration.alias_designator'>
+<class 'vsg.token.alias_declaration.is_keyword'>
+<class 'vsg.parser.todo'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.alias_declaration.semicolon'>
 --------------------------------------------------------------------------------
 26 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-27 | end architecture RTL;
+27 | begin
+<class 'vsg.token.architecture_body.begin_keyword'>
+--------------------------------------------------------------------------------
+28 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+29 | end architecture RTL;
 <class 'vsg.token.architecture_body.end_keyword'>
 <class 'vsg.token.architecture_body.end_architecture_keyword'>
 <class 'vsg.token.architecture_body.architecture_simple_name'>

@@ -22,6 +22,8 @@ architecture RTL of FIFO is
 
   alias opposite_view is some_view'converse;
 
+  alias procedure_alias is no_port_procedure [];
+
 begin
 
 end architecture RTL;
