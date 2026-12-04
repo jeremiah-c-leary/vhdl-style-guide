@@ -193,5 +193,34 @@ begin
 
   end process TEST_PROCESS;
 
+  TEST_PROCESS : process
+
+    -- Checking nested subprograms are only analyzed once
+    procedure outer_sub is
+
+      variable a : natural;
+
+      procedure middle_sub is
+
+        variable a : natural;
+
+        procedure inner_sub is
+
+          variable a : natural;
+          constant b : natural;
+
+        begin
+        end procedure;
+
+      begin
+      end procedure;
+
+    begin
+    end procedure outer_sub;
+
+  begin
+
+  end process TEST_PROCESS;
+
 
 end architecture RTL;
