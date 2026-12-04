@@ -33,6 +33,8 @@ The rules checking the optional items can be configured to add or remove them.
 |                      |          |                 | * |action__remove|         |
 +----------------------+----------+-----------------+----------------------------+
 
+.. NOTE:: Unless stated in the rule description, the default action is :code:`add`.
+
 This is an example of how to configure these options.
 
 .. code-block:: yaml
