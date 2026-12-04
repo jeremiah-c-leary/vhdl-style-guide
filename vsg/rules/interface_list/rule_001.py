@@ -2,6 +2,7 @@
 
 from vsg import parser, token, violation
 from vsg.rule_group import structure
+from vsg.rules import utils as rules_utils
 
 lParenthesisPairs = []
 lParenthesisPairs.append([token.generic_clause.open_parenthesis, token.generic_clause.close_parenthesis])
@@ -23,6 +24,21 @@ class rule_001(structure.Rule):
     The default action is "remove", which keeps code compatible with earlier VHDL standards.
 
     |configuring_optional_items_link|
+
+    Interface lists contained on a single line are controlled separately by the :code:`single_line_action` option:
+
+    * :code:`remove` (default) = Remove the trailing semicolon from single line interface lists.
+    * :code:`add` = Add a trailing semicolon to single line interface lists.
+    * :code:`ignore` = Do not check single line interface lists.
+
+    This allows :code:`action` to be set to :code:`add` without producing :code:`;)` on single line lists.
+
+    .. code-block:: yaml
+
+       rule :
+         interface_list_001:
+            action: 'add'
+            single_line_action: 'remove'
 
     **Violation**
 
@@ -49,6 +65,8 @@ class rule_001(structure.Rule):
         self.groups.append("structure::optional")
         self.action = "remove"
         self.configuration.append("action")
+        self.single_line_action = "remove"
+        self.configuration.append("single_line_action")
         self.configuration_documentation_link = "configuring_optional_items_link"
 
     def _get_tokens_of_interest(self, oFile):
@@ -65,19 +83,24 @@ class rule_001(structure.Rule):
             if iLast is None:
                 continue
             bHasSemicolon = isinstance(lTokens[iLast], token.interface_list.semicolon)
-            if self.action == "remove" and bHasSemicolon:
+            sAction = self.single_line_action if rules_utils.is_single_line(oToi) else self.action
+            if sAction == "remove" and bHasSemicolon:
                 iStart = iLast
                 if isinstance(lTokens[iLast - 1], parser.whitespace):
                     iStart = iLast - 1
                 oNewToi = oToi.extract_tokens(iStart, iLast)
-                self.add_violation(violation.New(oToi.extract_tokens(iLast, iLast).get_line_number(), oNewToi, "Remove " + self.solution))
-            elif self.action == "add" and not bHasSemicolon:
+                oViolation = violation.New(oToi.extract_tokens(iLast, iLast).get_line_number(), oNewToi, "Remove " + self.solution)
+                oViolation.set_action(sAction)
+                self.add_violation(oViolation)
+            elif sAction == "add" and not bHasSemicolon:
                 oNewToi = oToi.extract_tokens(iLast, iLast)
-                self.add_violation(violation.New(oNewToi.get_line_number(), oNewToi, "Add " + self.solution))
+                oViolation = violation.New(oNewToi.get_line_number(), oNewToi, "Add " + self.solution)
+                oViolation.set_action(sAction)
+                self.add_violation(oViolation)
 
     def _fix_violation(self, oViolation):
         lTokens = oViolation.get_tokens()
-        if self.action == "remove":
+        if oViolation.get_action() == "remove":
             oViolation.set_tokens([])
         else:
             oViolation.set_tokens(lTokens + [token.interface_list.semicolon()])

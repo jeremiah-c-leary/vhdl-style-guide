@@ -15,6 +15,21 @@ The default action is "remove", which keeps code compatible with earlier VHDL st
 
 |configuring_optional_items_link|
 
+Interface lists contained on a single line are controlled separately by the :code:`single_line_action` option:
+
+* :code:`remove` (default) = Remove the trailing semicolon from single line interface lists.
+* :code:`add` = Add a trailing semicolon to single line interface lists.
+* :code:`ignore` = Do not check single line interface lists.
+
+This allows :code:`action` to be set to :code:`add` without producing :code:`;)` on single line lists.
+
+.. code-block:: yaml
+
+   rule :
+     interface_list_001:
+        action: 'add'
+        single_line_action: 'remove'
+
 **Violation**
 
 .. code-block:: vhdl
