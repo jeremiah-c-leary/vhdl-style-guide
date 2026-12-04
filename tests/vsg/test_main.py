@@ -202,6 +202,26 @@ class testMain(unittest.TestCase):
 
         self.assertTrue('failures="1"' in lActual[1])
 
+    def test_parse_error_message_includes_filename(self):
+        sArchitecture = "architecture rtl of fifo is\nend architecture;\n"
+        dPrefix = {}
+        dPrefix["code"] = ""
+        dPrefix["indented code"] = "  "
+        dPrefix["blank line"] = "\n"
+        dPrefix["comment"] = "-- comment\n"
+
+        for sName, sPrefix in dPrefix.items():
+            with self.subTest(file_starts_with=sName):
+                sFileName = os.path.join(self._tmpdir.name, "parse_error.vhd")
+                pathlib.Path(sFileName).write_text(sPrefix + sArchitecture)
+                sys.argv = ["vsg", "-f", sFileName, "-p", "1"]
+
+                with contextlib.redirect_stderr(StringIO()) as oStdErr:
+                    with self.assertRaises(SystemExit):
+                        __main__.main()
+
+                self.assertIn(f" in file {sFileName}\n", oStdErr.getvalue())
+
     @mock.patch("sys.stdout")
     def test_junit_with_file_with_no_errors(self, mock_stderr):
         junit_file = os.path.join(self._tmpdir.name, "config_error.actual.xml")
