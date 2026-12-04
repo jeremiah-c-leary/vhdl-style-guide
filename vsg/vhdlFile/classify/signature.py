@@ -40,7 +40,7 @@ def detect_return(iToken, lObjects):
 
 def detect_type_mark(iToken, lObjects):
     iCurrent = iToken
-    if not utils.is_next_token("return", iCurrent, lObjects) and not utils.is_next_token("]", iCurrent, lObjects):
+    if not utils.is_next_token_one_of(["return", "]"], iCurrent, lObjects):
         iCurrent = type_mark.classify(iCurrent, lObjects)
         while utils.is_next_token(",", iCurrent, lObjects):
             iCurrent = utils.assign_next_token_required(",", token.comma, iCurrent, lObjects)
