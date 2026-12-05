@@ -144,7 +144,8 @@ class vhdlFile:
             self.lAllObjects.append(parser.carriage_return())
 
         try:
-            self.lAllObjects[0].set_filename(self.filename)
+            # The last object is always a carriage return, which is not replaced when the file is classified
+            self.lAllObjects[-1].set_filename(self.filename)
         except IndexError:
             pass
 
