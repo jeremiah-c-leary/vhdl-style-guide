@@ -2,7 +2,6 @@
 
 from vsg import parser, token, violation
 from vsg.rule_group import structure
-from vsg.rules import utils as rules_utils
 
 lParenthesisPairs = []
 lParenthesisPairs.append([token.generic_clause.open_parenthesis, token.generic_clause.close_parenthesis])
@@ -42,45 +41,6 @@ class rule_001(structure.Rule):
          a : in    std_logic;
          b : out   std_logic
        );
-
-    .. NOTE:: There is a configuration option :code:`single_line_action` which controls interface lists contained on a single line.
-       The :code:`action` option only applies to interface lists which span multiple lines.
-       This allows :code:`action` to be set to :code:`add` without adding semicolons to single line interface lists.
-
-    :code:`single_line_action` set to :code:`remove` (Default)
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-    **Violation**
-
-    .. code-block:: vhdl
-
-       function func (a : integer; b : integer;) return integer;
-
-    **Fix**
-
-    .. code-block:: vhdl
-
-       function func (a : integer; b : integer) return integer;
-
-    :code:`single_line_action` set to :code:`add`
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-    **Violation**
-
-    .. code-block:: vhdl
-
-       function func (a : integer; b : integer) return integer;
-
-    **Fix**
-
-    .. code-block:: vhdl
-
-       function func (a : integer; b : integer;) return integer;
-
-    :code:`single_line_action` set to :code:`ignore`
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-    Single line interface lists are not checked, so the trailing semicolon is neither added nor removed.
     """
 
     def __init__(self):
@@ -89,8 +49,6 @@ class rule_001(structure.Rule):
         self.groups.append("structure::optional")
         self.action = "remove"
         self.configuration.append("action")
-        self.single_line_action = "remove"
-        self.configuration.append("single_line_action")
         self.configuration_documentation_link = "configuring_optional_items_link"
 
     def _get_tokens_of_interest(self, oFile):
@@ -107,24 +65,19 @@ class rule_001(structure.Rule):
             if iLast is None:
                 continue
             bHasSemicolon = isinstance(lTokens[iLast], token.interface_list.semicolon)
-            sAction = self.single_line_action if rules_utils.is_single_line(oToi) else self.action
-            if sAction == "remove" and bHasSemicolon:
+            if self.action == "remove" and bHasSemicolon:
                 iStart = iLast
                 if isinstance(lTokens[iLast - 1], parser.whitespace):
                     iStart = iLast - 1
                 oNewToi = oToi.extract_tokens(iStart, iLast)
-                oViolation = violation.New(oToi.extract_tokens(iLast, iLast).get_line_number(), oNewToi, "Remove " + self.solution)
-                oViolation.set_action(sAction)
-                self.add_violation(oViolation)
-            elif sAction == "add" and not bHasSemicolon:
+                self.add_violation(violation.New(oToi.extract_tokens(iLast, iLast).get_line_number(), oNewToi, "Remove " + self.solution))
+            elif self.action == "add" and not bHasSemicolon:
                 oNewToi = oToi.extract_tokens(iLast, iLast)
-                oViolation = violation.New(oNewToi.get_line_number(), oNewToi, "Add " + self.solution)
-                oViolation.set_action(sAction)
-                self.add_violation(oViolation)
+                self.add_violation(violation.New(oNewToi.get_line_number(), oNewToi, "Add " + self.solution))
 
     def _fix_violation(self, oViolation):
         lTokens = oViolation.get_tokens()
-        if oViolation.get_action() == "remove":
+        if self.action == "remove":
             oViolation.set_tokens([])
         else:
             oViolation.set_tokens(lTokens + [token.interface_list.semicolon()])

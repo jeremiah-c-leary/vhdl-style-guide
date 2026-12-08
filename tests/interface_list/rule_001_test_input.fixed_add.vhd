@@ -36,12 +36,12 @@ architecture RTL of FIFO is
   begin
   end procedure proc;
 
-  function func (a : integer; b : integer) return integer is
+  function func (a : integer; b : integer;) return integer is
   begin
     return a;
   end function func;
 
-  function func2 (a : integer) return integer;
+  function func2 (a : integer;) return integer;
 
 begin
 
