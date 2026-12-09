@@ -33,6 +33,8 @@ The rules checking the optional items can be configured to add or remove them.
 |                      |          |                 | * |action__remove|         |
 +----------------------+----------+-----------------+----------------------------+
 
+.. NOTE:: Unless stated in the rule description, the default action is :code:`add`.
+
 This is an example of how to configure these options.
 
 .. code-block:: yaml
@@ -99,6 +101,7 @@ Rules Enforcing Optional Items
 * `generate_011 <generate_rules.html#generate-011>`_
 * `instantiation_033 <instantiation_rules.html#instantiation-033>`_
 * `instantiation_036 <instantiation_rules.html#instantiation-036>`_
+* `interface_list_001 <interface_list_rules.html#interface-list-001>`_
 * `loop_statement_007 <loop_statement_rules.html#loop-statement-007>`_
 * `package_007 <package_rules.html#package-007>`_
 * `package_014 <package_rules.html#package-014>`_
