@@ -52,6 +52,8 @@ class previous_line(blank_line.Rule):
             return oFile.get_blank_lines_above_line_starting_with_token(self.lTokens)
         elif self.style == "no_blank_line_unless_different_library":
             return oFile.get_blank_lines_above_line_starting_with_use_clause(self.lTokens)
+        elif self.style == "require_blank_line_unless_same_library":
+            return oFile.get_lines_above_line_starting_with_use_clause(self.lTokens)
         else:
             if self.lHierarchyLimits is None:
                 return oFile.get_line_above_line_starting_with_token(self.lTokens, bIncludeComments)
@@ -67,6 +69,8 @@ class previous_line(blank_line.Rule):
             _analyze_no_blank_line(self, lToi, self.lAllowTokens)
         elif self.style == "no_blank_line_unless_different_library":
             _analyze_no_blank_line_unless_different_library(self, lToi, self.lAllowTokens)
+        elif self.style == "require_blank_line_unless_same_library":
+            _analyze_require_blank_line_unless_same_library(self, lToi)
         elif self.style == "require_blank_line":
             _analyze_require_blank_line(self, lToi, self.lAllowTokens)
         elif self.style == "no_code":
@@ -111,9 +115,28 @@ def _analyze_no_blank_line(self, lToi, lAllowTokens):
 
 def _analyze_no_blank_line_unless_different_library(self, lToi, lAllowTokens):
     for oToi in lToi:
-        if oToi.get_meta_data("previous_library_is_different"):
+        if not oToi.get_meta_data("previous_library_is_different"):
             sSolution = "Remove blank lines"
             oViolation = violation.New(oToi.get_line_number(), oToi, sSolution)
+            dAction = {}
+            dAction["action"] = "Remove"
+            oViolation.set_action(dAction)
+            self.add_violation(oViolation)
+
+
+def _analyze_require_blank_line_unless_same_library(self, lToi):
+    for oToi in lToi:
+        lTokens = oToi.get_tokens()
+        bIsBlankLine = any(isinstance(oToken, parser.blank_line) for oToken in lTokens)
+        bDifferentLibrary = oToi.get_meta_data("previous_library_is_different")
+        if bDifferentLibrary and not bIsBlankLine:
+            oViolation = violation.New(oToi.get_line_number(), oToi, self.solution)
+            dAction = {}
+            dAction["action"] = "Insert"
+            oViolation.set_action(dAction)
+            self.add_violation(oViolation)
+        elif not bDifferentLibrary and bIsBlankLine:
+            oViolation = violation.New(oToi.get_line_number(), oToi, "Remove blank lines")
             dAction = {}
             dAction["action"] = "Remove"
             oViolation.set_action(dAction)
