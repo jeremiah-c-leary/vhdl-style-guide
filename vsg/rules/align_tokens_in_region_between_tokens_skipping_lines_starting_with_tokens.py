@@ -101,29 +101,11 @@ class align_tokens_in_region_between_tokens_skipping_lines_starting_with_tokens(
                     if only_comment_follows_on_line(iIndex, lTokens):
                         bEndGroupAtEndOfLine = True
                     else:
-                        alignment_utils.add_adjustments_to_dAnalysis(dAnalysis, self.compact_alignment)
-                        for iKey in list(dAnalysis.keys()):
-                            if dAnalysis[iKey]["adjust"] != 0:
-                                oLineTokens = oFile.get_tokens_from_line(iKey)
-                                sSolution = "Move " + str(dAnalysis[iKey]["adjust"]) + " columns"
-                                oViolation = violation.New(oLineTokens.get_line_number(), oLineTokens, sSolution)
-                                oViolation.set_action(dAnalysis[iKey])
-                                self.add_violation(oViolation)
-
-                        dAnalysis = {}
+                        dAnalysis = self._check_for_violations(dAnalysis, oFile)
 
                 if isinstance(oToken, parser.carriage_return) and bEndGroupAtEndOfLine:
                     bEndGroupAtEndOfLine = False
-                    alignment_utils.add_adjustments_to_dAnalysis(dAnalysis, self.compact_alignment)
-                    for iKey in list(dAnalysis.keys()):
-                        if dAnalysis[iKey]["adjust"] != 0:
-                            oLineTokens = oFile.get_tokens_from_line(iKey)
-                            sSolution = "Move " + str(dAnalysis[iKey]["adjust"]) + " columns"
-                            oViolation = violation.New(oLineTokens.get_line_number(), oLineTokens, sSolution)
-                            oViolation.set_action(dAnalysis[iKey])
-                            self.add_violation(oViolation)
-
-                    dAnalysis = {}
+                    dAnalysis = self._check_for_violations(dAnalysis, oFile)
 
                 if isinstance(oToken, parser.comment):
                     iLeftColumn -= lTokens[iIndex].length()
@@ -157,46 +139,32 @@ class align_tokens_in_region_between_tokens_skipping_lines_starting_with_tokens(
                             iIndex + 1,
                             lTokens,
                         ) or utils.are_next_consecutive_token_types([parser.comment], iIndex + 1, lTokens):
-                            alignment_utils.add_adjustments_to_dAnalysis(dAnalysis, self.compact_alignment)
-
-                            for iKey in list(dAnalysis.keys()):
-                                if dAnalysis[iKey]["adjust"] != 0:
-                                    oLineTokens = oFile.get_tokens_from_line(iKey)
-                                    sSolution = "Move " + str(dAnalysis[iKey]["adjust"]) + " columns"
-                                    oViolation = violation.New(oLineTokens.get_line_number(), oLineTokens, sSolution)
-                                    oViolation.set_action(dAnalysis[iKey])
-                                    self.add_violation(oViolation)
-
-                            dAnalysis = {}
+                            dAnalysis = self._check_for_violations(dAnalysis, oFile)
 
                     if bSkip:
                         continue
 
                     if self.blank_line_ends_group:
                         if utils.are_next_consecutive_token_types([parser.blank_line], iIndex + 1, lTokens):
-                            alignment_utils.add_adjustments_to_dAnalysis(dAnalysis, self.compact_alignment)
+                            dAnalysis = self._check_for_violations(dAnalysis, oFile)
 
-                            for iKey in list(dAnalysis.keys()):
-                                if dAnalysis[iKey]["adjust"] != 0:
-                                    oLineTokens = oFile.get_tokens_from_line(iKey)
-                                    sSolution = "Move " + str(dAnalysis[iKey]["adjust"]) + " columns"
-                                    oViolation = violation.New(oLineTokens.get_line_number(), oLineTokens, sSolution)
-                                    oViolation.set_action(dAnalysis[iKey])
-                                    self.add_violation(oViolation)
+            dAnalysis = self._check_for_violations(dAnalysis, oFile, self.include_lines_without_comments, iMaxColumn)
 
-                            dAnalysis = {}
-
-            alignment_utils.add_adjustments_to_dAnalysis(dAnalysis, self.compact_alignment, self.include_lines_without_comments, iMaxColumn)
-
-            for iKey in list(dAnalysis.keys()):
-                if dAnalysis[iKey]["adjust"] != 0:
-                    oLineTokens = oFile.get_tokens_from_line(iKey)
-                    sSolution = "Move " + str(dAnalysis[iKey]["adjust"]) + " columns"
-                    oViolation = violation.New(oLineTokens.get_line_number(), oLineTokens, sSolution)
-                    oViolation.set_action(dAnalysis[iKey])
-                    self.add_violation(oViolation)
-
-            dAnalysis = {}
+    def _check_for_violations(self, dAnalysis, oFile, include_lines_without_comments=False, iMaxColumn=0):
+        alignment_utils.add_adjustments_to_dAnalysis(
+            dAnalysis,
+            self.compact_alignment,
+            include_lines_without_comments,
+            iMaxColumn,
+        )
+        for iKey in list(dAnalysis.keys()):
+            if dAnalysis[iKey]["adjust"] != 0:
+                oLineTokens = oFile.get_tokens_from_line(iKey)
+                sSolution = "Move " + str(dAnalysis[iKey]["adjust"]) + " columns"
+                oViolation = violation.New(oLineTokens.get_line_number(), oLineTokens, sSolution)
+                oViolation.set_action(dAnalysis[iKey])
+                self.add_violation(oViolation)
+        return {}
 
     def _fix_violation(self, oViolation):
         lTokens = oViolation.get_tokens()
