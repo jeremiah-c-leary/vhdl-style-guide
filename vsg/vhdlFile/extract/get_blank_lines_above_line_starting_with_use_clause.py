@@ -2,7 +2,9 @@
 
 from vsg import parser, token
 from vsg.vhdlFile.extract import utils
-from vsg.vhdlFile.extract.get_line_above_line_starting_with_token import get_line_above_line_starting_with_token
+from vsg.vhdlFile.extract.get_line_above_line_starting_with_token import (
+    get_line_above_line_starting_with_token,
+)
 
 
 def get_blank_lines_above_line_starting_with_use_clause(lTokens, lAllTokens, oTokenMap):
