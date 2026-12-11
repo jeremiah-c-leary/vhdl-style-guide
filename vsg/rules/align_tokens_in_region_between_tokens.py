@@ -35,6 +35,7 @@ class align_tokens_in_region_between_tokens(alignment.Rule):
         self.left_token = left_token
         self.right_token = right_token
         self.lUnless = []
+        self.inline_separators = ()
         ## attributes below are configurable by the user
 
         self.compact_alignment = "yes"
@@ -102,6 +103,15 @@ class align_tokens_in_region_between_tokens(alignment.Rule):
                 oToken = lTokens[iIndex]
 
                 bSkip, oEndSkipToken = alignment_utils.check_for_exclusions(oToken, bSkip, oEndSkipToken, self.lUnless)
+
+                if (
+                    isinstance(oToken, self.inline_separators)
+                    and not utils.does_token_start_line(iIndex, lTokens)
+                    and not utils.is_token_at_end_of_line(iIndex, lTokens)
+                ):
+                    # Two items share this line; neither should set the alignment column.
+                    dAnalysis.pop(iLine, None)
+                    bTokenFound = True
 
                 if not bTokenFound and not bSkip:
                     for oSearch in lSearchTokens:

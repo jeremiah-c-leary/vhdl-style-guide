@@ -13,6 +13,7 @@ oEnd = token.procedure_call.close_parenthesis
 class rule_401(Rule):
     """
     This rule checks the alignment of :code:`=>` keywords in procedure calls.
+    Lines containing parts of multiple arguments are not aligned.
 
     |configuring_keyword_alignment_rules_link|
 
@@ -44,6 +45,7 @@ class rule_401(Rule):
         self.solution = "Align =>."
         self.subphase = 2
         self.bIncludeTillBeginningOfLine = True
+        self.inline_separators = (token.association_list.comma,)
         self.configuration.remove("case_control_statements_ends_group")
         self.configuration.remove("if_control_statements_ends_group")
         self.configuration.remove("loop_control_statements_ends_group")
