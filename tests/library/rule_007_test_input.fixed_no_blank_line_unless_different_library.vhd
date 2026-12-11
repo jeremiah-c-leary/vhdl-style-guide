@@ -107,3 +107,8 @@ library ieee;
 -- comment
 -- comment
   use work.all;
+
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use work.axi.all;
+use work.axi_lite.all;

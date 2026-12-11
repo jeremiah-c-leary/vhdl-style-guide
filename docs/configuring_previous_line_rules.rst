@@ -30,8 +30,11 @@ There are several options to these rules, which can be selected by using the :co
 .. |no_blank_line_unless_different_library| replace::
    :code:`no_blank_line_unless_different_library`
 
+.. |require_blank_line_unless_same_library| replace::
+   :code:`require_blank_line_unless_same_library`
+
 .. |style_values| replace::
-   |no_blank_line|, |require_blank_line|, |no_code|, |allow_comment|, |require_comment|, |require_blank_line|
+   |no_blank_line|, |require_blank_line|, |no_code|, |allow_comment|, |require_comment|, |no_blank_line_unless_different_library|, |require_blank_line_unless_same_library|
 
 .. |style__no_blank_line| replace::
    |no_blank_line| = Removes blank lines on the line above.
@@ -51,6 +54,9 @@ There are several options to these rules, which can be selected by using the :co
 .. |style__no_blank_line_unless_different_library| replace::
    |no_blank_line_unless_different_library| = Removes blank lines on lines above unless the library is different.
 
+.. |style__require_blank_line_unless_same_library| replace::
+   |require_blank_line_unless_same_library| = Requires a blank line on lines above unless the library is the same.
+
 .. |default_value| replace::
    |require_blank_line|
 
@@ -63,6 +69,7 @@ There are several options to these rules, which can be selected by using the :co
 |                      |                |                   | * |style__allow_comment|                          |
 |                      |                |                   | * |style__require_comment|                        |
 |                      |                |                   | * |style__no_blank_line_unless_different_library| |
+|                      |                |                   | * |style__require_blank_line_unless_same_library| |
 +----------------------+----------------+-------------------+---------------------------------------------------+
 
 .. NOTE:: Unless stated in the rule description, the default style is :code:`require_blank_line`.
@@ -220,6 +227,33 @@ The following code:
 
    use work.axi4_stream_pkg.all;
 
+   use work.axi4_lite_pkg.all;
+
+will be fixed to:
+
+.. code-block:: vhdl
+
+   library ieee;
+   use ieee.std_logic_1164.all;
+   use ieee.numeric_std.all;
+
+   use work.axi4_stream_pkg.all;
+   use work.axi4_lite_pkg.all;
+
+Example: |style| set to |require_blank_line_unless_same_library|
+################################################################
+
+This option provides grouping of use clauses based on library.
+
+The following code:
+
+.. code-block:: vhdl
+
+   library ieee;
+   use ieee.std_logic_1164.all;
+
+   use ieee.numeric_std.all;
+   use work.axi4_stream_pkg.all;
    use work.axi4_lite_pkg.all;
 
 will be fixed to:

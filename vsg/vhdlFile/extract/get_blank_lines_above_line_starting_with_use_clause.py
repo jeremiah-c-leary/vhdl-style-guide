@@ -2,16 +2,35 @@
 
 from vsg import parser, token
 from vsg.vhdlFile.extract import utils
+from vsg.vhdlFile.extract.get_line_above_line_starting_with_token import (
+    get_line_above_line_starting_with_token,
+)
 
 
 def get_blank_lines_above_line_starting_with_use_clause(lTokens, lAllTokens, oTokenMap):
     lIndexes = get_list_of_indexes(lTokens, oTokenMap)
     lToi = utils.get_all_blank_lines_above_indexes(lIndexes, lAllTokens, oTokenMap)
     lToi = filter_design_unit(lToi, oTokenMap)
+    return set_library_metadata(lToi, lAllTokens, oTokenMap)
+
+
+def get_lines_above_line_starting_with_use_clause(lTokens, lAllTokens, oTokenMap):
+    lToi = get_line_above_line_starting_with_token(lTokens, lAllTokens, oTokenMap)
+    lToi = filter_design_unit(lToi, oTokenMap)
+    lBlankLines = get_blank_lines_above_line_starting_with_use_clause(lTokens, lAllTokens, oTokenMap)
+    dBlankLines = {oToi.get_line_number(): oToi for oToi in lBlankLines}
+    for i, oToi in enumerate(lToi):
+        lTokens = oToi.get_tokens()
+        if len(lTokens) == 1 and isinstance(lTokens[0], parser.blank_line):
+            lToi[i] = dBlankLines[oToi.get_line_number()]
+    return set_library_metadata(lToi, lAllTokens, oTokenMap)
+
+
+def set_library_metadata(lToi, lAllTokens, oTokenMap):
     for oToi in lToi:
         previous_library = get_previous_library(oToi, lAllTokens, oTokenMap)
         current_library = get_current_library(oToi, lAllTokens, oTokenMap)
-        previous_library_is_different = (previous_library == current_library) or (previous_library is None)
+        previous_library_is_different = previous_library is not None and previous_library != current_library
         oToi.set_meta_data("previous_library_is_different", previous_library_is_different)
 
     return lToi
@@ -21,15 +40,13 @@ def get_previous_library(oToi, lAllTokens, oTokenMap):
     iEndIndex = oToi.get_start_index()
     iLineNumber = oTokenMap.get_line_number_of_index(iEndIndex)
     iStartIndex = oTokenMap.get_index_of_line(iLineNumber)
-
+    lTokens = oToi.get_tokens() + lAllTokens[iStartIndex:iEndIndex]
     # Check for both possible clauses that could contain a library name: use clause and library clause (which includes
     # the library name in logical_name_list).
     for oLibraryNameToken in [token.use_clause.library_name, token.logical_name_list.logical_name]:
-        lTokenIndex = oTokenMap.get_token_indexes_between_indexes(oLibraryNameToken, iStartIndex, iEndIndex)
-        if len(lTokenIndex) > 0:
-            oToken = lAllTokens[lTokenIndex[0]]
-            return oToken.get_lower_value()
-    # If no library name was found, return None.
+        for oToken in lTokens:
+            if isinstance(oToken, oLibraryNameToken):
+                return oToken.get_lower_value()
     return None
 
 
