@@ -40,11 +40,13 @@ architecture RTL of FIFO is
   -- Checking nested subprograms are only analyzed once
   function outer_sub return integer is
 
-    variable a : natural;
+    variable   a : natural;
+    constant b : natural;
 
     function middle_sub return integer is
 
       variable a : natural;
+      constant     b : natural;
 
       function inner_sub return integer is
 

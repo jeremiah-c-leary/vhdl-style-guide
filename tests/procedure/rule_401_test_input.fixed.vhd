@@ -43,11 +43,13 @@ architecture RTL of FIFO is
   -- Checking nested subprograms are only analyzed once
   procedure outer_sub is
 
-    variable o : natural;
+    variable o_short_v       : natural;
+    variable o_medium_name_v : natural;
 
     procedure middle_sub is
 
-      variable m : natural;
+      variable m_short_v       : natural;
+      variable m_medium_name_v : natural;
 
       procedure inner_sub is
 

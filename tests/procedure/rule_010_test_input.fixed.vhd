@@ -199,10 +199,12 @@ begin
     procedure outer_sub is
 
       variable a : natural;
+      constant b : natural;
 
       procedure middle_sub is
 
         variable a : natural;
+        constant b : natural;
 
         procedure inner_sub is
 

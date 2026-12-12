@@ -198,11 +198,13 @@ begin
     -- Checking nested subprograms are only analyzed once
     procedure outer_sub is
 
-      variable a : natural;
+      variable   a : natural;
+      constant b : natural;
 
       procedure middle_sub is
 
         variable a : natural;
+        constant     b : natural;
 
         procedure inner_sub is
 
