@@ -185,6 +185,7 @@ def set_indent_of_comment(cParams, iToken, lTokens):
 
 def set_indent_of_normal_comment(cParams, iToken, lTokens):
     oToken = lTokens[iToken]
+    oToken.block_comment_indent = cParams.iIndent
     if cParams.dOptions["comment"]["align_with_end_of_declarative_part"] and next_token_is_end_of_declarative_part(iToken, lTokens):
         oToken.set_indent(cParams.iIndent)
     elif cParams.dOptions["comment"]["align_with_end_of_statement_part"] and next_token_is_end_of_statement_part(iToken, lTokens):

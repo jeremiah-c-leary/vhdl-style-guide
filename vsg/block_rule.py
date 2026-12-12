@@ -47,6 +47,8 @@ class Rule(structure.Rule):
         if not self.allow_indenting:
             oToken.set_indent(0)
             oToken.block_comment_indent = 0
+        elif oToken.block_comment_indent is not None:
+            oToken.set_indent(oToken.block_comment_indent)
 
     def calculate_leading_whitespace(self, oToken):
         if self.allow_indenting:
