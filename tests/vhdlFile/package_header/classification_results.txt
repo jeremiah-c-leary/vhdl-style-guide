@@ -891,13 +891,13 @@
 <class 'vsg.parser.comment'>
 --------------------------------------------------------------------------------
 104 |     type typ1;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 105 |     type typ1;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 106 |
@@ -971,8 +971,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 114 |       type typ1) is proc_name;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_procedure_specification.close_parenthesis'>
 <class 'vsg.token.interface_subprogram_declaration.is_keyword'>
 <class 'vsg.token.interface_subprogram_default.subprogram_name'>
@@ -1046,8 +1046,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 122 |       type typ1) is <>;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_procedure_specification.close_parenthesis'>
 <class 'vsg.token.interface_subprogram_declaration.is_keyword'>
 <class 'vsg.token.interface_subprogram_default.undefined_range'>
@@ -1120,8 +1120,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 130 |       type typ1) is proc_name;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_procedure_specification.close_parenthesis'>
 <class 'vsg.token.interface_subprogram_declaration.is_keyword'>
 <class 'vsg.token.interface_subprogram_default.subprogram_name'>
@@ -1194,8 +1194,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 138 |       type typ1) is <>;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_procedure_specification.close_parenthesis'>
 <class 'vsg.token.interface_subprogram_declaration.is_keyword'>
 <class 'vsg.token.interface_subprogram_default.undefined_range'>
@@ -1301,8 +1301,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 153 |       type typ1) return boolean is <>;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1379,8 +1379,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 161 |       type typ1) return boolean is func1;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1457,8 +1457,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 169 |       type typ1) return boolean is <>;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1535,8 +1535,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 177 |       type typ1) return boolean is func1;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1615,8 +1615,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 186 |       type typ1) return boolean is <>;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1692,8 +1692,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 194 |       type typ1) return boolean is func1;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1769,8 +1769,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 202 |       type typ1) return boolean is <>;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
@@ -1846,8 +1846,8 @@
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
 210 |       type typ1) return boolean is func1;
-<class 'vsg.token.interface_incomplete_type_declaration.type_keyword'>
-<class 'vsg.token.interface_incomplete_type_declaration.identifier'>
+<class 'vsg.token.interface_type_declaration.type_keyword'>
+<class 'vsg.token.interface_type_declaration.identifier'>
 <class 'vsg.token.interface_function_specification.close_parenthesis'>
 <class 'vsg.token.interface_function_specification.return_keyword'>
 <class 'vsg.token.type_mark.name'>
