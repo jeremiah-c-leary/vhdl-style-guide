@@ -40,3 +40,15 @@ begin
    );
 
 end architecture ARCH;
+
+architecture BIT_STRING_USAGES of ENTITY1 is
+
+begin
+
+  U_INST1 : INST1
+    port map (
+      PORT_1 =>    x"F",
+      PORT_2 =>16x"AB"
+    );
+
+end architecture BIT_STRING_USAGES;

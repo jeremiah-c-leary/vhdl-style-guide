@@ -128,3 +128,22 @@ begin
   end process;
 
 end architecture RTL;
+
+architecture BIT_STRING_USAGES of ENTITY1 is
+
+begin
+
+  U_INST1 : INST1
+    generic map (
+      G_1 => x"a",
+      G_2 => X"B"
+    )
+    port map (
+      PORT_1 => x"c",
+      PORT_2 => X"D"
+    );
+
+  proc(x"e");
+  proc(X"F");
+
+end architecture BIT_STRING_USAGES;

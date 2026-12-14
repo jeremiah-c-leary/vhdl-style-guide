@@ -186,3 +186,19 @@ begin
 
 
 end architecture ARCH;
+
+-- Check function calls, nested parentheses and bit string literals
+
+architecture RTL of ENTITY_NAME is
+
+begin
+
+  U1 : entity work.foo port map (a => f(x, y), b => z);
+
+  U2 : entity work.foo port map (a => z, b => (2 * (n + 1) + m) mod 2);
+
+  U3 : entity work.foo generic map (g => 16x"AB") port map (a => x"F");
+
+  U4 : entity work.foo port map (x"F", z);
+
+end architecture RTL;

@@ -923,3 +923,146 @@
 <class 'vsg.token.architecture_body.end_architecture_keyword'>
 <class 'vsg.token.architecture_body.architecture_simple_name'>
 <class 'vsg.token.architecture_body.semicolon'>
+--------------------------------------------------------------------------------
+189 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+190 | -- Check function calls, nested parentheses and bit string literals
+<class 'vsg.parser.comment'>
+--------------------------------------------------------------------------------
+191 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+192 | architecture RTL of ENTITY_NAME is
+<class 'vsg.token.architecture_body.architecture_keyword'>
+<class 'vsg.token.architecture_body.identifier'>
+<class 'vsg.token.architecture_body.of_keyword'>
+<class 'vsg.token.architecture_body.entity_name'>
+<class 'vsg.token.architecture_body.is_keyword'>
+--------------------------------------------------------------------------------
+193 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+194 | begin
+<class 'vsg.token.architecture_body.begin_keyword'>
+--------------------------------------------------------------------------------
+195 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+196 |   U1 : entity work.foo port map (a => f(x, y), b => z);
+<class 'vsg.token.component_instantiation_statement.instantiation_label'>
+<class 'vsg.token.component_instantiation_statement.label_colon'>
+<class 'vsg.token.instantiated_unit.entity_keyword'>
+<class 'vsg.token.instantiated_unit.library_name'>
+<class 'vsg.token.instantiated_unit.dot'>
+<class 'vsg.token.instantiated_unit.entity_name'>
+<class 'vsg.token.port_map_aspect.port_keyword'>
+<class 'vsg.token.port_map_aspect.map_keyword'>
+<class 'vsg.token.port_map_aspect.open_parenthesis'>
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.open_parenthesis'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.close_parenthesis'>
+<class 'vsg.token.association_list.comma'>
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.port_map_aspect.close_parenthesis'>
+<class 'vsg.token.component_instantiation_statement.semicolon'>
+--------------------------------------------------------------------------------
+197 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+198 |   U2 : entity work.foo port map (a => z, b => (2 * (n + 1) + m) mod 2);
+<class 'vsg.token.component_instantiation_statement.instantiation_label'>
+<class 'vsg.token.component_instantiation_statement.label_colon'>
+<class 'vsg.token.instantiated_unit.entity_keyword'>
+<class 'vsg.token.instantiated_unit.library_name'>
+<class 'vsg.token.instantiated_unit.dot'>
+<class 'vsg.token.instantiated_unit.entity_name'>
+<class 'vsg.token.port_map_aspect.port_keyword'>
+<class 'vsg.token.port_map_aspect.map_keyword'>
+<class 'vsg.token.port_map_aspect.open_parenthesis'>
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.parser.open_parenthesis'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.multiplying_operator.star'>
+<class 'vsg.parser.open_parenthesis'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.adding_operator.plus'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.close_parenthesis'>
+<class 'vsg.token.adding_operator.plus'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.close_parenthesis'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.port_map_aspect.close_parenthesis'>
+<class 'vsg.token.component_instantiation_statement.semicolon'>
+--------------------------------------------------------------------------------
+199 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+200 |   U3 : entity work.foo generic map (g => 16x"AB") port map (a => x"F");
+<class 'vsg.token.component_instantiation_statement.instantiation_label'>
+<class 'vsg.token.component_instantiation_statement.label_colon'>
+<class 'vsg.token.instantiated_unit.entity_keyword'>
+<class 'vsg.token.instantiated_unit.library_name'>
+<class 'vsg.token.instantiated_unit.dot'>
+<class 'vsg.token.instantiated_unit.entity_name'>
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.bit_string_literal.integer'>
+<class 'vsg.token.bit_string_literal.base_specifier'>
+<class 'vsg.token.bit_string_literal.bit_value_string'>
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.port_map_aspect.port_keyword'>
+<class 'vsg.token.port_map_aspect.map_keyword'>
+<class 'vsg.token.port_map_aspect.open_parenthesis'>
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.bit_string_literal.base_specifier'>
+<class 'vsg.token.bit_string_literal.bit_value_string'>
+<class 'vsg.token.port_map_aspect.close_parenthesis'>
+<class 'vsg.token.component_instantiation_statement.semicolon'>
+--------------------------------------------------------------------------------
+201 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+202 |   U4 : entity work.foo port map (x"F", z);
+<class 'vsg.token.component_instantiation_statement.instantiation_label'>
+<class 'vsg.token.component_instantiation_statement.label_colon'>
+<class 'vsg.token.instantiated_unit.entity_keyword'>
+<class 'vsg.token.instantiated_unit.library_name'>
+<class 'vsg.token.instantiated_unit.dot'>
+<class 'vsg.token.instantiated_unit.entity_name'>
+<class 'vsg.token.port_map_aspect.port_keyword'>
+<class 'vsg.token.port_map_aspect.map_keyword'>
+<class 'vsg.token.port_map_aspect.open_parenthesis'>
+<class 'vsg.token.bit_string_literal.base_specifier'>
+<class 'vsg.token.bit_string_literal.bit_value_string'>
+<class 'vsg.token.association_list.comma'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.port_map_aspect.close_parenthesis'>
+<class 'vsg.token.component_instantiation_statement.semicolon'>
+--------------------------------------------------------------------------------
+203 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+204 | end architecture RTL;
+<class 'vsg.token.architecture_body.end_keyword'>
+<class 'vsg.token.architecture_body.end_architecture_keyword'>
+<class 'vsg.token.architecture_body.architecture_simple_name'>
+<class 'vsg.token.architecture_body.semicolon'>

@@ -373,3 +373,77 @@
 <class 'vsg.token.architecture_body.end_architecture_keyword'>
 <class 'vsg.token.architecture_body.architecture_simple_name'>
 <class 'vsg.token.architecture_body.semicolon'>
+--------------------------------------------------------------------------------
+46 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+47 | -- Check bit string literal choices
+<class 'vsg.parser.comment'>
+--------------------------------------------------------------------------------
+48 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+49 | architecture RTL of ENTITY_NAME is
+<class 'vsg.token.architecture_body.architecture_keyword'>
+<class 'vsg.token.architecture_body.identifier'>
+<class 'vsg.token.architecture_body.of_keyword'>
+<class 'vsg.token.architecture_body.entity_name'>
+<class 'vsg.token.architecture_body.is_keyword'>
+--------------------------------------------------------------------------------
+50 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+51 | begin
+<class 'vsg.token.architecture_body.begin_keyword'>
+--------------------------------------------------------------------------------
+52 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+53 |   process
+<class 'vsg.token.process_statement.process_keyword'>
+--------------------------------------------------------------------------------
+54 |   begin
+<class 'vsg.token.process_statement.begin_keyword'>
+--------------------------------------------------------------------------------
+55 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+56 |     with s select
+<class 'vsg.token.selected_waveform_assignment.with_keyword'>
+<class 'vsg.parser.todo'>
+<class 'vsg.token.selected_waveform_assignment.select_keyword'>
+--------------------------------------------------------------------------------
+57 |       y <= '1' when x"A" | x"B",
+<class 'vsg.token.selected_waveform_assignment.target'>
+<class 'vsg.token.selected_waveform_assignment.assignment'>
+<class 'vsg.parser.character_literal'>
+<class 'vsg.token.selected_waveforms.when_keyword'>
+<class 'vsg.token.bit_string_literal.base_specifier'>
+<class 'vsg.token.bit_string_literal.bit_value_string'>
+<class 'vsg.token.choices.bar'>
+<class 'vsg.token.bit_string_literal.base_specifier'>
+<class 'vsg.token.bit_string_literal.bit_value_string'>
+<class 'vsg.token.selected_waveforms.comma'>
+--------------------------------------------------------------------------------
+58 |            '0' when others;
+<class 'vsg.parser.character_literal'>
+<class 'vsg.token.selected_waveforms.when_keyword'>
+<class 'vsg.token.choice.others_keyword'>
+<class 'vsg.token.selected_waveform_assignment.semicolon'>
+--------------------------------------------------------------------------------
+59 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+60 |   end process;
+<class 'vsg.token.process_statement.end_keyword'>
+<class 'vsg.token.process_statement.end_process_keyword'>
+<class 'vsg.token.process_statement.semicolon'>
+--------------------------------------------------------------------------------
+61 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+62 | end architecture RTL;
+<class 'vsg.token.architecture_body.end_keyword'>
+<class 'vsg.token.architecture_body.end_architecture_keyword'>
+<class 'vsg.token.architecture_body.architecture_simple_name'>
+<class 'vsg.token.architecture_body.semicolon'>

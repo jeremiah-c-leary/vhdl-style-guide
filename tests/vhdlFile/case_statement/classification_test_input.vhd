@@ -65,3 +65,18 @@ begin
   end process;
 
 end architecture RTL;
+
+-- Check multiple bit string literal choices and ranges
+
+architecture RTL of ENTITY_NAME is
+
+begin
+
+  process begin
+    case x is
+      when x"1" | x"2" => null;
+      when x"3" to x"5" => null;
+    end case;
+  end process;
+
+end architecture RTL;
