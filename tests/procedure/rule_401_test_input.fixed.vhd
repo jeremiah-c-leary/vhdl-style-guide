@@ -40,6 +40,31 @@ architecture RTL of FIFO is
   begin
   end function func1;
 
+  -- Checking nested subprograms are only analyzed once
+  procedure outer_sub is
+
+    variable o_short_v       : natural;
+    variable o_medium_name_v : natural;
+
+    procedure middle_sub is
+
+      variable m_short_v       : natural;
+      variable m_medium_name_v : natural;
+
+      procedure inner_sub is
+
+        variable short_v       : natural;
+        variable medium_name_v : natural;
+
+      begin
+      end procedure;
+
+    begin
+    end procedure;
+
+  begin
+  end procedure outer_sub;
+
 begin
 
 end architecture RTL;

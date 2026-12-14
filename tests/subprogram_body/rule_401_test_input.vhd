@@ -67,4 +67,29 @@ package body my_package is
   begin
   end procedure;
 
+  -- Checking nested subprograms are only analyzed once
+  procedure outer_sub is
+
+    attribute mark_debug of o_short_s : signal is "true";
+    attribute mark_debug of o_medium_name_s : signal is "true";
+
+    procedure middle_sub is
+
+      attribute mark_debug of m_short_s                : signal is "true";
+      attribute mark_debug of m_medium_name_s : signal is "true";
+
+      procedure inner_sub is
+
+        attribute mark_debug of short_s              : signal is "true";
+        attribute mark_debug of medium_name_s : signal is "true";
+
+      begin
+      end procedure;
+
+    begin
+    end procedure;
+
+  begin
+  end procedure outer_sub;
+
 end package body;
