@@ -37,30 +37,19 @@ def classify_until(lUntils, iToken, lObjects, oType=parser.todo):
 
         if iOpenParenthesis < iCloseParenthesis:
             break
-        elif lObjects[iCurrent].get_lower_value() in lUntils:
-            if utils.token_is_close_parenthesis(iCurrent, lObjects):
-                if iOpenParenthesis == iCloseParenthesis:
-                    utils.assign_token(lObjects, iCurrent, parser.close_parenthesis)
-                    iCurrent += 1
-                    continue
-                else:
-                    break
-            elif utils.token_is_comma(iCurrent, lObjects):
-                if iOpenParenthesis == iCloseParenthesis:
-                    break
-                else:
-                    utils.assign_token(lObjects, iCurrent, parser.comma)
-                    iCurrent += 1
-            else:
+
+        sValue = lObjects[iCurrent].get_lower_value()
+        if sValue in lUntils and sValue != ")":
+            # These can also appear inside parenthesis, where they do not end the expression
+            if iOpenParenthesis == iCloseParenthesis or sValue not in [",", "=>", "|"]:
                 break
-        else:
-            iPrevious = iCurrent
-            for oToken in [external_name, bit_string_literal]:
+
+        iPrevious = iCurrent
+        for oToken in [external_name, bit_string_literal]:
+            if iPrevious == iCurrent:
                 iCurrent = oToken.detect(iCurrent, lObjects)
-                if iCurrent != iPrevious:
-                    continue
-            if iCurrent != iPrevious:
-                continue
+
+        if iPrevious == iCurrent:
             utils.assign_special_tokens(lObjects, iCurrent, oType)
             iCurrent += 1
     return iCurrent

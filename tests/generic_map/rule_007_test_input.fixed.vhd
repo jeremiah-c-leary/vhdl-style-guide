@@ -76,3 +76,15 @@ package my_pkg_g is new my_pkg
   generic map (
     g_test => c_test
   );
+
+architecture BIT_STRING_USAGES of ENTITY1 is
+
+begin
+
+  U_INST1 : INST1
+    generic map (
+      PORT_1 => x"F",
+      PORT_2 => 16x"AB"
+    );
+
+end architecture BIT_STRING_USAGES;

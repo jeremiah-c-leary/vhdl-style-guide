@@ -36,6 +36,14 @@ begin
 
   end process;
 
+  -- Check bit string literal as choice
+
+  process begin
+    case x is
+      when x"1" => Out_1 <= 0;
+    end case;
+  end process;
+
   -- Check others
 
   process begin
@@ -53,6 +61,21 @@ begin
 
   process begin
     case? is
+    end case;
+  end process;
+
+end architecture RTL;
+
+-- Check multiple bit string literal choices and ranges
+
+architecture RTL of ENTITY_NAME is
+
+begin
+
+  process begin
+    case x is
+      when x"1" | x"2" => null;
+      when x"3" to x"5" => null;
     end case;
   end process;
 

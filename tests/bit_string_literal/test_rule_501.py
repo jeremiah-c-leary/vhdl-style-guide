@@ -32,7 +32,39 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "bit_string_literal")
         self.assertEqual(oRule.identifier, "501")
 
-        lExpected = [9, 12, 14, 15, 17, 18, 19, 20, 22, 23, 24, 27, 28, 30, 39, 42, 44, 45, 47, 48, 49, 50, 52, 53, 54, 57, 58, 60]
+        lExpected = [
+            9,
+            12,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            27,
+            28,
+            30,
+            39,
+            42,
+            44,
+            45,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            57,
+            58,
+            60,
+            139,
+            143,
+            147,
+        ]
 
         oRule.analyze(self.oFile)
         self.assertEqual(utils.extract_violation_lines_from_violation_object(oRule.violations), lExpected)
@@ -81,6 +113,9 @@ class test_rule(unittest.TestCase):
             123,
             124,
             125,
+            138,
+            142,
+            146,
         ]
         oRule.analyze(self.oFile)
         self.assertEqual(utils.extract_violation_lines_from_violation_object(oRule.violations), lExpected)

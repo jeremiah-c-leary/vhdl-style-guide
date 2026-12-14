@@ -27,7 +27,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "generic_map")
         self.assertEqual(oRule.identifier, "007")
 
-        lExpected = [46, 53, 54, 55, 68, 77]
+        lExpected = [46, 53, 54, 55, 68, 77, 86, 87]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))

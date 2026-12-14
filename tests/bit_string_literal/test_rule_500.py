@@ -76,6 +76,9 @@ class test_rule(unittest.TestCase):
             124,
             125,
             126,
+            139,
+            143,
+            147,
         ]
 
         oRule.analyze(self.oFile)
@@ -133,6 +136,9 @@ class test_rule(unittest.TestCase):
             93,
             94,
             95,
+            138,
+            142,
+            146,
         ]
         oRule.analyze(self.oFile)
         self.assertEqual(utils.extract_violation_lines_from_violation_object(oRule.violations), lExpected)

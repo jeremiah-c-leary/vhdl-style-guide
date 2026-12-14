@@ -43,3 +43,20 @@ begin
   end process;
 
 end architecture RTL;
+
+-- Check bit string literal choices
+
+architecture RTL of ENTITY_NAME is
+
+begin
+
+  process
+  begin
+
+    with s select
+      y <= '1' when x"A" | x"B",
+           '0' when others;
+
+  end process;
+
+end architecture RTL;
