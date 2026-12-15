@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 
 from vsg import token
-from vsg.rules.whitespace_between_token_pairs import Rule
+from vsg.rules.whitespace_after_token import Rule
 
 lTokens = []
-lTokens.append([token.block_statement.block_keyword, token.block_statement.is_keyword])
-lTokens.append([token.block_statement.block_keyword, token.block_statement.guard_open_parenthesis])
+lTokens.append(token.block_statement.block_keyword)
 
 
 class rule_104(Rule):
