@@ -148,3 +148,16 @@ begin
    a <= b'left ** type_bits;
 
 end architecture rtl;
+
+architecture rtl of test is begin
+
+  procedure(function(-2, -1));
+  procedure(function(- 2, - 1));
+  procedure(function(+2, +1));
+  procedure(function(+ 2, + 1));
+  procedure(function(1 - 2, 2 - 1));
+  procedure(function(1 + 2, 2 + 1));
+  procedure(function(1 - 2, 2 - 1));
+  procedure(function(1 + 2, 2 + 1));
+
+end architecture rtl;
