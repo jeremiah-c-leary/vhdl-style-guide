@@ -633,9 +633,16 @@ def set_aggregate_tokens(lTokens):
                 lTokens[iToken] = token.aggregate.close_parenthesis()
                 lTokens[iToken].iId = iId
         if len(lOpenParens) > 0 and (isinstance(oToken, token.element_association.assignment) or type(oToken) == parser.comma):
+            if parenthesis_follows_actual_part_name(lOpenParens[-1], lTokens):
+                continue
             iId = lTokens[lOpenParens[-1]].iId
             lTokens[lOpenParens[-1]] = token.aggregate.open_parenthesis()
             lTokens[lOpenParens[-1]].iId = iId
+
+
+def parenthesis_follows_actual_part_name(iParen, lTokens):
+    # A parenthesis directly after an actual part item is a function call or indexed name, not an aggregate
+    return utils.are_previous_consecutive_token_types_ignoring_whitespace([token.association_element.actual_part], iParen - 1, lTokens)
 
 
 def set_todo_tokens(lTokens):
