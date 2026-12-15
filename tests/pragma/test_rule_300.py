@@ -51,7 +51,7 @@ class test_rule(unittest.TestCase):
         oRule = pragma.rule_300()
         oRule.indent_size = 0
 
-        lExpected = [2, 5, 11, 17, 19]
+        lExpected = [2, 5, 11, 17, 19, 23, 26, 39, 41, 45, 47, 53, 55, 60, 62]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
