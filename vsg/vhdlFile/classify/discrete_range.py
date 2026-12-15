@@ -11,8 +11,11 @@ def detect(iToken, lObjects):
     discrete_range ::=
         *discrete*_subtype_indication | range
     """
-    if utils.are_next_consecutive_tokens([None, "(", None, ")"], iToken, lObjects):
-        return subtype_indication.classify(iToken, lObjects)
+    # name(...) is a subtype indication only when it is the whole discrete range.
+    # Otherwise it is part of a range, for example CONST(0) - 1 downto 0.
+    for sEnd in [",", ")"]:
+        if utils.are_next_consecutive_tokens([None, "(", None, ")", sEnd], iToken, lObjects):
+            return subtype_indication.classify(iToken, lObjects)
     return range.detect(iToken, lObjects)
 
 
