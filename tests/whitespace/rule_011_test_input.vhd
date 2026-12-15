@@ -148,3 +148,25 @@ begin
    a <= b'left**type_bits;
 
 end architecture rtl;
+
+-- test sign after a comma in a function call nested in a procedure call
+
+architecture rtl of fifo is
+
+begin
+
+  process is
+  begin
+
+    -- passing
+    my_proc(my_func(-2, -1));
+    my_proc(my_func(a, -1), +1);
+    my_proc(my_func(a,
+                    -1));
+
+    -- failing
+    my_proc(my_func(a, b-1));
+
+  end process;
+
+end architecture rtl;
