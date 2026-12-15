@@ -161,4 +161,10 @@ architecture rtl of fifo is
 
 begin
 
+  BLK : block is
+    type MY_BLOCK_TYPE is array (0 to 1) of INTEGER;
+    signal my_sig : MY_BLOCK_TYPE;
+  begin
+  end block BLK;
+
 end architecture rtl;

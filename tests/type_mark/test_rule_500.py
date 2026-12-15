@@ -42,6 +42,7 @@ class test_rule(unittest.TestCase):
         lExpected.extend(range(137, 139))
         lExpected.extend(range(144, 149))
         lExpected.extend(range(151, 159))
+        lExpected.extend([165])
 
         oRule.analyze(self.oFile)
         self.assertEqual(utils.extract_violation_lines_from_violation_object(oRule.violations), lExpected)
