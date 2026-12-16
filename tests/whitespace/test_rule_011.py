@@ -57,3 +57,20 @@ class test_rule(unittest.TestCase):
 
         oRule.analyze(self.oFile)
         self.assertEqual(oRule.violations, [])
+
+    def test_unary_sign_in_nested_call(self):
+        lTest = [
+            "",
+            "architecture rtl of test is",
+            "begin",
+            "  test_p : process is",
+            "  begin",
+            "    procedure(function(-2, -1));",
+            "    procedure(function(-2, +1));",
+            "  end process test_p;",
+            "end architecture rtl;",
+        ]
+        oFile = vhdlFile.vhdlFile(lTest)
+        oRule = whitespace.rule_011()
+        oRule.analyze(oFile)
+        self.assertEqual(oRule.violations, [])

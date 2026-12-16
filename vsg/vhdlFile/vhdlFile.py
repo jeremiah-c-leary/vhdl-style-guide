@@ -684,6 +684,13 @@ def remove_beginning_of_file_tokens(lTokens):
     return lReturn
 
 
+def previous_token_value_is(lTokens, iToken, sExpected):
+    if iToken < 0:
+        return False
+    iPrev = utils.find_previous_non_whitespace_token(iToken, lTokens)
+    return lTokens[iPrev].get_value() == sExpected
+
+
 def assign_token_of_addition_operator_that_can_be_either_unary_and_binary(iToken, lTokens, sValue, dTokenTypes):
     if utils.are_previous_consecutive_token_types_ignoring_whitespace([predefined_attribute.keyword], iToken - 1, lTokens):
         lTokens[iToken] = dTokenTypes["binary"](sValue)
@@ -692,6 +699,7 @@ def assign_token_of_addition_operator_that_can_be_either_unary_and_binary(iToken
         or utils.are_previous_consecutive_token_types_ignoring_whitespace([parser.keyword], iToken - 1, lTokens)
         or utils.are_previous_consecutive_token_types_ignoring_whitespace([parser.assignment], iToken - 1, lTokens)
         or utils.are_previous_consecutive_token_types_ignoring_whitespace([parser.comma], iToken - 1, lTokens)
+        or previous_token_value_is(lTokens, iToken - 1, ",")
         or utils.are_previous_consecutive_token_types_ignoring_whitespace([choices.bar], iToken - 1, lTokens)
     ):
         lTokens[iToken] = dTokenTypes["unary"](sValue)
