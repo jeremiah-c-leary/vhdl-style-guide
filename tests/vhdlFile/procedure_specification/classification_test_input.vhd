@@ -27,6 +27,11 @@ architecture RTL of FIFO is
   procedure Proc_2
     generic (G1: INTEGER; G2: INTEGER := G1; G3, G4, G5, G6: INTEGER)
     generic map (complex_fixed_left => 3, complex_fixed_right => -12,
+                 complex_fixed_plus => left + right,
+                 complex_fixed_minus => left - right,
+                 complex_fixed_unary_plus => +left,
+                 complex_fixed_call => add(left, right),
+                 complex_fixed_aggregate => (others => '0'),
                  complex_fixed_formal_pkg => fixed_dsp_pkg)
     parameter (signal Sig: inout Bit);
 

@@ -236,13 +236,57 @@
 <class 'vsg.token.association_element.actual_part'>
 <class 'vsg.token.association_list.comma'>
 --------------------------------------------------------------------------------
-30 |                  complex_fixed_formal_pkg => fixed_dsp_pkg)
+30 |                  complex_fixed_plus => left + right,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.adding_operator.plus'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+31 |                  complex_fixed_minus => left - right,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.adding_operator.minus'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+32 |                  complex_fixed_unary_plus => +left,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.sign.plus'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+33 |                  complex_fixed_call => add(left, right),
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.open_parenthesis'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.comma'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.close_parenthesis'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+34 |                  complex_fixed_aggregate => (others => '0'),
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.aggregate.open_parenthesis'>
+<class 'vsg.token.choice.others_keyword'>
+<class 'vsg.token.element_association.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.aggregate.close_parenthesis'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+35 |                  complex_fixed_formal_pkg => fixed_dsp_pkg)
 <class 'vsg.token.association_element.formal_part'>
 <class 'vsg.token.association_element.assignment'>
 <class 'vsg.token.association_element.actual_part'>
 <class 'vsg.token.generic_map_aspect.close_parenthesis'>
 --------------------------------------------------------------------------------
-31 |     parameter (signal Sig: inout Bit);
+36 |     parameter (signal Sig: inout Bit);
 <class 'vsg.token.procedure_specification.parameter_keyword'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
 <class 'vsg.token.interface_signal_declaration.signal_keyword'>
@@ -253,13 +297,13 @@
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_declaration.semicolon'>
 --------------------------------------------------------------------------------
-32 |
+37 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-33 |   -- Test parenthesis procedure interface
+38 |   -- Test parenthesis procedure interface
 <class 'vsg.parser.comment'>
 --------------------------------------------------------------------------------
-34 |   procedure proc_3 (signal sig1: in std_logic_vector(3 downto 0));
+39 |   procedure proc_3 (signal sig1: in std_logic_vector(3 downto 0));
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
@@ -276,10 +320,10 @@
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_declaration.semicolon'>
 --------------------------------------------------------------------------------
-35 |
+40 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-36 |   procedure proc_3 (constant con1: in std_logic_vector(3 downto 0));
+41 |   procedure proc_3 (constant con1: in std_logic_vector(3 downto 0));
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
@@ -296,10 +340,10 @@
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_declaration.semicolon'>
 --------------------------------------------------------------------------------
-37 |
+42 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-38 |   procedure proc_3 (variable var1: in std_logic_vector(3 downto 0));
+43 |   procedure proc_3 (variable var1: in std_logic_vector(3 downto 0));
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
@@ -316,10 +360,10 @@
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_declaration.semicolon'>
 --------------------------------------------------------------------------------
-39 |
+44 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-40 |   procedure proc_3 (sig1: in std_logic_vector(3 downto 0));
+45 |   procedure proc_3 (sig1: in std_logic_vector(3 downto 0));
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
@@ -335,18 +379,18 @@
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_declaration.semicolon'>
 --------------------------------------------------------------------------------
-41 |
+46 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-42 |   -- Test default assignments
+47 |   -- Test default assignments
 <class 'vsg.parser.comment'>
 --------------------------------------------------------------------------------
-43 |   procedure proc_4 (
+48 |   procedure proc_4 (
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
 --------------------------------------------------------------------------------
-44 |     constant a : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
+49 |     constant a : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
 <class 'vsg.token.interface_constant_declaration.constant_keyword'>
 <class 'vsg.token.interface_constant_declaration.identifier'>
 <class 'vsg.token.interface_constant_declaration.colon'>
@@ -374,7 +418,7 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
-45 |     variable b : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
+50 |     variable b : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
 <class 'vsg.token.interface_variable_declaration.variable_keyword'>
 <class 'vsg.token.interface_variable_declaration.identifier'>
 <class 'vsg.token.interface_variable_declaration.colon'>
@@ -402,7 +446,7 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
-46 |     signal   c : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'))
+51 |     signal   c : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'))
 <class 'vsg.token.interface_signal_declaration.signal_keyword'>
 <class 'vsg.token.interface_signal_declaration.identifier'>
 <class 'vsg.token.interface_signal_declaration.colon'>
@@ -429,37 +473,37 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.aggregate.close_parenthesis'>
 --------------------------------------------------------------------------------
-47 |   ) is
+52 |   ) is
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_body.is_keyword'>
 --------------------------------------------------------------------------------
-48 |   begin
+53 |   begin
 <class 'vsg.token.subprogram_body.begin_keyword'>
 --------------------------------------------------------------------------------
-49 |     b <= a;
+54 |     b <= a;
 <class 'vsg.token.simple_waveform_assignment.target'>
 <class 'vsg.token.simple_waveform_assignment.assignment'>
 <class 'vsg.parser.todo'>
 <class 'vsg.token.simple_waveform_assignment.semicolon'>
 --------------------------------------------------------------------------------
-50 |   end procedure proc_4;
+55 |   end procedure proc_4;
 <class 'vsg.token.subprogram_body.end_keyword'>
 <class 'vsg.token.subprogram_kind.procedure_keyword'>
 <class 'vsg.token.subprogram_body.designator'>
 <class 'vsg.token.subprogram_body.semicolon'>
 --------------------------------------------------------------------------------
-51 |
+56 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-52 |   -- Test default assignments
+57 |   -- Test default assignments
 <class 'vsg.parser.comment'>
 --------------------------------------------------------------------------------
-53 |   procedure proc_4 (
+58 |   procedure proc_4 (
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
 --------------------------------------------------------------------------------
-54 |     variable b : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
+59 |     variable b : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
 <class 'vsg.token.interface_variable_declaration.variable_keyword'>
 <class 'vsg.token.interface_variable_declaration.identifier'>
 <class 'vsg.token.interface_variable_declaration.colon'>
@@ -487,7 +531,7 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
-55 |     signal   c : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
+60 |     signal   c : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
 <class 'vsg.token.interface_signal_declaration.signal_keyword'>
 <class 'vsg.token.interface_signal_declaration.identifier'>
 <class 'vsg.token.interface_signal_declaration.colon'>
@@ -515,7 +559,7 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
-56 |     constant a : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'))
+61 |     constant a : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'))
 <class 'vsg.token.interface_constant_declaration.constant_keyword'>
 <class 'vsg.token.interface_constant_declaration.identifier'>
 <class 'vsg.token.interface_constant_declaration.colon'>
@@ -542,37 +586,37 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.aggregate.close_parenthesis'>
 --------------------------------------------------------------------------------
-57 |   ) is
+62 |   ) is
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_body.is_keyword'>
 --------------------------------------------------------------------------------
-58 |   begin
+63 |   begin
 <class 'vsg.token.subprogram_body.begin_keyword'>
 --------------------------------------------------------------------------------
-59 |     b <= a;
+64 |     b <= a;
 <class 'vsg.token.simple_waveform_assignment.target'>
 <class 'vsg.token.simple_waveform_assignment.assignment'>
 <class 'vsg.parser.todo'>
 <class 'vsg.token.simple_waveform_assignment.semicolon'>
 --------------------------------------------------------------------------------
-60 |   end procedure proc_4;
+65 |   end procedure proc_4;
 <class 'vsg.token.subprogram_body.end_keyword'>
 <class 'vsg.token.subprogram_kind.procedure_keyword'>
 <class 'vsg.token.subprogram_body.designator'>
 <class 'vsg.token.subprogram_body.semicolon'>
 --------------------------------------------------------------------------------
-61 |
+66 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-62 |   -- Test default assignments
+67 |   -- Test default assignments
 <class 'vsg.parser.comment'>
 --------------------------------------------------------------------------------
-63 |   procedure proc_4 (
+68 |   procedure proc_4 (
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
 --------------------------------------------------------------------------------
-64 |     signal   c : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
+69 |     signal   c : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
 <class 'vsg.token.interface_signal_declaration.signal_keyword'>
 <class 'vsg.token.interface_signal_declaration.identifier'>
 <class 'vsg.token.interface_signal_declaration.colon'>
@@ -600,7 +644,7 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
-65 |     constant a : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
+70 |     constant a : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'));
 <class 'vsg.token.interface_constant_declaration.constant_keyword'>
 <class 'vsg.token.interface_constant_declaration.identifier'>
 <class 'vsg.token.interface_constant_declaration.colon'>
@@ -628,7 +672,7 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.interface_list.semicolon'>
 --------------------------------------------------------------------------------
-66 |     variable b : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'))
+71 |     variable b : in t_slv_array(0 to 1)(7 downto 0) := (others => (others => '0'))
 <class 'vsg.token.interface_variable_declaration.variable_keyword'>
 <class 'vsg.token.interface_variable_declaration.identifier'>
 <class 'vsg.token.interface_variable_declaration.colon'>
@@ -655,38 +699,38 @@
 <class 'vsg.token.aggregate.close_parenthesis'>
 <class 'vsg.token.aggregate.close_parenthesis'>
 --------------------------------------------------------------------------------
-67 |   ) is
+72 |   ) is
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_body.is_keyword'>
 --------------------------------------------------------------------------------
-68 |   begin
+73 |   begin
 <class 'vsg.token.subprogram_body.begin_keyword'>
 --------------------------------------------------------------------------------
-69 |     b <= a;
+74 |     b <= a;
 <class 'vsg.token.simple_waveform_assignment.target'>
 <class 'vsg.token.simple_waveform_assignment.assignment'>
 <class 'vsg.parser.todo'>
 <class 'vsg.token.simple_waveform_assignment.semicolon'>
 --------------------------------------------------------------------------------
-70 |   end procedure proc_4;
+75 |   end procedure proc_4;
 <class 'vsg.token.subprogram_body.end_keyword'>
 <class 'vsg.token.subprogram_kind.procedure_keyword'>
 <class 'vsg.token.subprogram_body.designator'>
 <class 'vsg.token.subprogram_body.semicolon'>
 --------------------------------------------------------------------------------
-71 |
+76 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-72 |   -- Test parenthesis
+77 |   -- Test parenthesis
 <class 'vsg.parser.comment'>
 --------------------------------------------------------------------------------
-73 |   package body demo_pkg is
+78 |   package body demo_pkg is
 <class 'vsg.token.package_body.package_keyword'>
 <class 'vsg.token.package_body.body_keyword'>
 <class 'vsg.token.package_body.package_simple_name'>
 <class 'vsg.token.package_body.is_keyword'>
 --------------------------------------------------------------------------------
-74 |     procedure demo(any:natural) is
+79 |     procedure demo(any:natural) is
 <class 'vsg.token.procedure_specification.procedure_keyword'>
 <class 'vsg.token.procedure_specification.designator'>
 <class 'vsg.token.procedure_specification.open_parenthesis'>
@@ -696,10 +740,10 @@
 <class 'vsg.token.procedure_specification.close_parenthesis'>
 <class 'vsg.token.subprogram_body.is_keyword'>
 --------------------------------------------------------------------------------
-75 |     begin
+80 |     begin
 <class 'vsg.token.subprogram_body.begin_keyword'>
 --------------------------------------------------------------------------------
-76 |       func0(a, (proc0(b,c)) = (1 downto 0 => '0'), (others => '0'), d, e);
+81 |       func0(a, (proc0(b,c)) = (1 downto 0 => '0'), (others => '0'), d, e);
 <class 'vsg.token.procedure_call.procedure_name'>
 <class 'vsg.token.procedure_call.open_parenthesis'>
 <class 'vsg.token.association_element.actual_part'>
@@ -708,7 +752,7 @@
 <class 'vsg.token.association_element.actual_part'>
 <class 'vsg.parser.open_parenthesis'>
 <class 'vsg.token.association_element.actual_part'>
-<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.parser.comma'>
 <class 'vsg.token.association_element.actual_part'>
 <class 'vsg.parser.close_parenthesis'>
 <class 'vsg.parser.close_parenthesis'>
@@ -733,30 +777,30 @@
 <class 'vsg.token.procedure_call.close_parenthesis'>
 <class 'vsg.token.procedure_call_statement.semicolon'>
 --------------------------------------------------------------------------------
-77 |     end procedure;
+82 |     end procedure;
 <class 'vsg.token.subprogram_body.end_keyword'>
 <class 'vsg.token.subprogram_kind.procedure_keyword'>
 <class 'vsg.token.subprogram_body.semicolon'>
 --------------------------------------------------------------------------------
-78 |   end package body;
+83 |   end package body;
 <class 'vsg.token.package_body.end_keyword'>
 <class 'vsg.token.package_body.end_package_keyword'>
 <class 'vsg.token.package_body.end_body_keyword'>
 <class 'vsg.token.package_body.semicolon'>
 --------------------------------------------------------------------------------
-79 |
+84 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-80 | begin
+85 | begin
 <class 'vsg.token.architecture_body.begin_keyword'>
 --------------------------------------------------------------------------------
-81 |
+86 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-82 |
+87 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-83 | end architecture RTL;
+88 | end architecture RTL;
 <class 'vsg.token.architecture_body.end_keyword'>
 <class 'vsg.token.architecture_body.end_architecture_keyword'>
 <class 'vsg.token.architecture_body.architecture_simple_name'>

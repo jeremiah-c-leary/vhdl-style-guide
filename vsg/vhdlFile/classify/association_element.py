@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from vsg import parser
 from vsg.token import association_element as token
 from vsg.vhdlFile import utils
 from vsg.vhdlFile.classify import formal_part
@@ -45,7 +46,10 @@ def classify(iStart, iEnd, lObjects, sEnd):
     # Classify actual part
     for iCurrent in range(iCurrent, iEnd):
         if utils.is_item(lObjects, iCurrent):
-            utils.assign_special_tokens(lObjects, iCurrent, token.actual_part)
+            if utils.token_is_comma(iCurrent, lObjects):
+                utils.assign_token(lObjects, iCurrent, parser.comma)
+            else:
+                utils.assign_special_tokens(lObjects, iCurrent, token.actual_part)
 
     return iCurrent
 
