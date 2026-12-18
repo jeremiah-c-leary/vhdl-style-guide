@@ -31,6 +31,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [5, 6, 7, 9, 10, 11, 13]
         lExpected.extend([17, 18, 19, 21, 22, 24])
+        lExpected.extend([30, 31, 34, 35])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -49,6 +50,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [5, 6, 7, 9, 10, 11, 13]
         lExpected.extend([17, 18, 19, 21, 22, 24])
+        lExpected.extend([30, 31, 34, 35])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -89,6 +91,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [5, 6, 7, 9, 10, 11, 13]
         lExpected.extend([17, 18, 19, 21, 22, 24])
+        lExpected.extend([30, 31])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -107,6 +110,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [5, 6, 7, 9, 10, 11, 13]
         lExpected.extend([17, 18, 19, 21, 22, 24])
+        lExpected.extend([30, 31])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -132,7 +136,6 @@ class test_rule(unittest.TestCase):
         oRule.analyze(self.oFile)
         self.assertEqual(oRule.violations, [])
 
-    ###############################################################################
     def test_rule_020_yes_no_yes_yes_yes(self):
         oRule = entity.rule_020()
         oRule.compact_alignment = "yes"
@@ -147,6 +150,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [5, 6, 7, 9, 10, 11, 13]
         lExpected.extend([17, 18, 19, 21, 22, 24])
+        lExpected.extend([30, 31, 34, 35])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -165,6 +169,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [5, 6, 7, 9, 10, 11, 13]
         lExpected.extend([17, 18, 19, 21, 22, 24])
+        lExpected.extend([30, 31, 34, 35])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -205,6 +210,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [4, 5, 6, 9, 10]
         lExpected.extend([16, 18, 19, 21])
+        lExpected.extend([30, 31])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -223,6 +229,7 @@ class test_rule(unittest.TestCase):
 
         lExpected = [4, 5, 6, 9, 10]
         lExpected.extend([16, 18, 19, 21])
+        lExpected.extend([30, 31])
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
