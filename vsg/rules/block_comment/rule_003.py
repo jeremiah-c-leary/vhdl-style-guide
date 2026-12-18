@@ -60,11 +60,10 @@ def last_comment(iComment, iComments):
 
 
 def analyze_footer(self, oToken, iLine, oToi):
-    sFooter = self.build_footer(oToken)
-    sComment = oToken.get_value()
-
-    if block_rule.is_footer(sComment):
+    if block_rule.is_footer(oToken.get_value()):
         self.set_token_indent(oToken)
+        sFooter = self.build_footer(oToken)
+        sComment = oToken.get_value()
         if sComment != sFooter:
             sSolution = "Change block comment footer to : " + sFooter
             oViolation = violation.New(iLine, oToi, sSolution)

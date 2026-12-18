@@ -50,6 +50,12 @@ class rule_001(block_rule.Rule):
         for oToi in lToi:
             lTokens = oToi.get_tokens()
 
+            for oToken in lTokens:
+                if isinstance(oToken, parser.comment):
+                    if block_rule.is_header(oToken.get_value()):
+                        self.set_token_indent(oToken)
+                    break
+
             if not self.allow_indenting:
                 iWhitespace = 0
             elif isinstance(lTokens[0], parser.comment):
@@ -89,7 +95,6 @@ class rule_001(block_rule.Rule):
                     sComment = oToken.get_value()
                     try:
                         if block_rule.is_header(sComment):
-                            self.set_token_indent(oToken)
                             if sComment != sHeader:
                                 sSolution = "Change block comment header to : " + sHeader
                                 oViolation = violation.New(oToi.get_line_number(), oToi, sSolution)
