@@ -47,6 +47,7 @@ architecture rtl of fifo is
 
   signal my_sig : STD_LOGIC;
   constant my_con : STD_LOGIC_VECTOR(3 downto 0);
+  signal my_vec : STD_LOGIC_VECTOR(CONST(0) - 1 downto 0);
 
   procedure my_proc (
     init : in STD_LOGIC
@@ -130,6 +131,7 @@ architecture rtl of fifo is
 
   signal my_sig : STD_LOGIC;
   constant my_con : STD_LOGIC_VECTOR(3 downto 0);
+  signal my_vec : STD_LOGIC_VECTOR(const(0) - 1 downto 0);
 
   procedure my_proc (
     init : in STD_LOGIC
