@@ -152,7 +152,6 @@ class rule_list:
                 lRules = filter_out_disabled_rules(lRules)
                 lRules = enforce_prerequisites(lRules)
                 for oRule in lRules:
-                    # print(oRule.unique_id)
                     if oRule.severity.type == severity.error_type:
                         oRule.fix(self.oVhdlFile, dFixOnly)
                         if oRule.had_violations:
