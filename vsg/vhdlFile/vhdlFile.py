@@ -683,10 +683,11 @@ def check_for_close_parenthesis(oToken, iToken, lTokens, lOpenParens):
         except IndexError:
             pass
 
+
 def validate_that_comments_are_at_end_of_line(lTokens):
     lComments = [iToken for iToken, oToken in enumerate(lTokens) if isinstance(oToken, parser.comment)]
     for iComment in lComments:
-        if not utils.is_next_token('\n', iComment, lTokens):
+        if not utils.is_next_token("\n", iComment, lTokens):
             move_comment_to_end_of_line(iComment, lTokens)
 
 
