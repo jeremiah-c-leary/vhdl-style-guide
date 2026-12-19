@@ -715,11 +715,7 @@ def move_comment_to_end_of_line(iComment, lTokens):
 
 
 def remove_beginning_of_file_tokens(lTokens):
-    lReturn = []
-    for oToken in lTokens:
-        if not isinstance(oToken, parser.beginning_of_file):
-            lReturn.append(oToken)
-    return lReturn
+    return [oToken for oToken in lTokens if not isinstance(oToken, parser.beginning_of_file)]
 
 
 def assign_token_of_addition_operator_that_can_be_either_unary_and_binary(iToken, lTokens, sValue, dTokenTypes):
