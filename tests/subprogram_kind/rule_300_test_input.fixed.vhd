@@ -1,7 +1,7 @@
 
 package test is
 
-  function my_func is new my_generic_func
+  procedure my_proc is new my_generic_proc
     generic map (
       test => 2
     );
@@ -11,24 +11,35 @@ package test is
       test => 2
     );
 
-function my_func is new my_generic_func
-    generic map (
-      test => 2
-    );
-
   procedure my_proc is new my_generic_proc
     generic map (
       test => 2
     );
 
-        function my_func is new my_generic_func
-    generic map (
-      test => 2
-    );
-
-  procedure my_proc is new my_generic_proc
-    generic map (
-      test => 2
-    );
+  procedure my_proc;
 
 end package test;
+
+package body test is
+
+  procedure my_proc is new my_generic_proc
+    generic map (
+      test => 2
+    );
+
+  procedure my_proc is new my_generic_proc
+    generic map (
+      test => 2
+    );
+
+    procedure my_proc is
+  begin
+    null;
+  end procedure;
+
+procedure my_proc is
+  begin
+    null;
+  end procedure;
+
+end package body;
