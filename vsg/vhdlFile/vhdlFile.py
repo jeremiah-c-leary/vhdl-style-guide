@@ -178,8 +178,9 @@ class vhdlFile:
             iEnd = oUpdate.oTokens.iEndIndex
             lMyTokens = remove_beginning_of_file_tokens(lTokens)
             self.lAllObjects[iStart:iEnd] = lMyTokens
+            if bUpdateMap:
+                validate_that_comments_are_at_end_of_line(self.lAllObjects, iStart, iStart + len(lMyTokens))
         if bUpdateMap:
-            validate_that_comments_are_at_end_of_line(self.lAllObjects)
             self.oTokenMap = process_tokens(self.lAllObjects)
 
     def get_token_map(self):
@@ -684,11 +685,16 @@ def check_for_close_parenthesis(oToken, iToken, lTokens, lOpenParens):
             pass
 
 
-def validate_that_comments_are_at_end_of_line(lTokens):
-    lComments = [iToken for iToken, oToken in enumerate(lTokens) if isinstance(oToken, parser.comment)]
-    for iComment in lComments:
-        if not utils.is_next_token("\n", iComment, lTokens):
-            move_comment_to_end_of_line(iComment, lTokens)
+def validate_that_comments_are_at_end_of_line(lTokens, iStart, iEnd):
+    while iStart > 0 and not utils.token_is_carriage_return(lTokens[iStart - 1]):
+        iStart -= 1
+
+    while iEnd < len(lTokens) and not utils.token_is_carriage_return(lTokens[iEnd]):
+        iEnd += 1
+
+    for iToken in range(iStart, iEnd):
+        if isinstance(lTokens[iToken], parser.comment) and not utils.is_next_token("\n", iToken, lTokens):
+            move_comment_to_end_of_line(iToken, lTokens)
 
 
 def move_comment_to_end_of_line(iComment, lTokens):
