@@ -179,6 +179,7 @@ class vhdlFile:
             lMyTokens = remove_beginning_of_file_tokens(lTokens)
             self.lAllObjects[iStart:iEnd] = lMyTokens
         if bUpdateMap:
+            validate_that_comments_are_at_end_of_line(self.lAllObjects)
             self.oTokenMap = process_tokens(self.lAllObjects)
 
     def get_token_map(self):
@@ -681,6 +682,30 @@ def check_for_close_parenthesis(oToken, iToken, lTokens, lOpenParens):
                 lTokens[iToken] = oToken.convert_to(todo.close_parenthesis)
         except IndexError:
             pass
+
+
+def validate_that_comments_are_at_end_of_line(lTokens):
+    lComments = [iToken for iToken, oToken in enumerate(lTokens) if isinstance(oToken, parser.comment)]
+    for iComment in lComments:
+        if not utils.is_next_token("\n", iComment, lTokens):
+            move_comment_to_end_of_line(iComment, lTokens)
+
+
+def move_comment_to_end_of_line(iComment, lTokens):
+    # Get the comment token. If there is a whitespace token after the comment, get that as well.
+    oComment = lTokens.pop(iComment)
+    if isinstance(lTokens[iComment], parser.whitespace):
+        oWhitespaceToken = lTokens.pop(iComment)
+    else:
+        oWhitespaceToken = None
+
+    # Insert the comment token (and the whitespace token) if applicable at the end of the line.
+    for iIndex in range(iComment, len(lTokens)):
+        if isinstance(lTokens[iIndex], parser.carriage_return):
+            lTokens.insert(iIndex, oComment)
+            if oWhitespaceToken is not None:
+                lTokens.insert(iIndex, oWhitespaceToken)
+            break
 
 
 def remove_beginning_of_file_tokens(lTokens):

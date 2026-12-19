@@ -66,7 +66,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "procedure")
         self.assertEqual(oRule.identifier, "013")
 
-        lExpected = [3, 11, 13, 16, 19, 34]
+        lExpected = [3, 11, 13, 16, 19, 34, 47]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -168,7 +168,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "procedure")
         self.assertEqual(oRule.identifier, "013")
 
-        lExpected = [9, 17, 45]
+        lExpected = [9, 17, 45, 49]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -270,7 +270,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "procedure")
         self.assertEqual(oRule.identifier, "013")
 
-        lExpected = [4, 5, 6, 7, 8, 14, 20, 21, 22, 23, 24, 28, 29, 30, 31, 32, 35, 37, 39, 42, 44]
+        lExpected = [4, 5, 6, 7, 8, 14, 20, 21, 22, 23, 24, 28, 29, 30, 31, 32, 35, 37, 39, 42, 44, 48]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -304,7 +304,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "procedure")
         self.assertEqual(oRule.identifier, "013")
 
-        lExpected = [3, 13, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 19, 24, 32, 34]
+        lExpected = [3, 13, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 19, 24, 32, 34, 47]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
