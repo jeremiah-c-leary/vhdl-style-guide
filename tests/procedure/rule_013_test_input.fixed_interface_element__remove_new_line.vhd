@@ -22,6 +22,9 @@ architecture rtl of fifo is
     ;variable sample_number : in integer; signal sample          : out std_logic
   );
 
+  procedure proc (arg : natural -- Here:
+  );
+
 begin
 
 end architecture;
