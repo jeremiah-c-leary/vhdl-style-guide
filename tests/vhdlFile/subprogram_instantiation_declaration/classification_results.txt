@@ -204,7 +204,7 @@
 36 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-37 |   procedure PARITY is new uninstantiated_subprogram_name [name1, name2 return integer];
+37 |   procedure PARITY is new uninstantiated_subprogram_name [name1, name2];
 <class 'vsg.token.subprogram_kind.procedure_keyword'>
 <class 'vsg.token.subprogram_instantiation_declaration.identifier'>
 <class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
@@ -213,8 +213,6 @@
 <class 'vsg.token.signature.open_bracket'>
 <class 'vsg.token.type_mark.name'>
 <class 'vsg.token.signature.comma'>
-<class 'vsg.token.type_mark.name'>
-<class 'vsg.token.signature.return_keyword'>
 <class 'vsg.token.type_mark.name'>
 <class 'vsg.token.signature.close_bracket'>
 <class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
@@ -239,11 +237,954 @@
 42 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-43 |
+43 |   my_process : process
+<class 'vsg.token.process_statement.process_label'>
+<class 'vsg.token.process_statement.label_colon'>
+<class 'vsg.token.process_statement.process_keyword'>
+--------------------------------------------------------------------------------
+44 |
 <class 'vsg.parser.blank_line'>
 --------------------------------------------------------------------------------
-44 | end architecture RTL;
+45 |     function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+46 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+47 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+48 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+49 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+50 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+51 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+52 |     function PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+53 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+54 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+55 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+56 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+57 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+58 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+59 |     function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer];
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+60 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+61 |     function PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+62 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+63 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+64 |     procedure PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+65 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+66 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+67 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+68 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+69 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+70 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+71 |     procedure PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+72 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+73 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+74 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+75 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+76 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+77 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+78 |     procedure PARITY is new uninstantiated_subprogram_name [name1, name2];
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+79 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+80 |     procedure PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+81 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+82 |   begin
+<class 'vsg.token.process_statement.begin_keyword'>
+--------------------------------------------------------------------------------
+83 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+84 |   end process;
+<class 'vsg.token.process_statement.end_keyword'>
+<class 'vsg.token.process_statement.end_process_keyword'>
+<class 'vsg.token.process_statement.semicolon'>
+--------------------------------------------------------------------------------
+85 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+86 |   my_block : block
+<class 'vsg.token.block_statement.block_label'>
+<class 'vsg.token.block_statement.label_colon'>
+<class 'vsg.token.block_statement.block_keyword'>
+--------------------------------------------------------------------------------
+87 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+88 |     function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+89 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+90 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+91 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+92 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+93 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+94 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+95 |     function PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+96 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+97 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+98 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+99 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+100 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+101 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+102 |     function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer];
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+103 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+104 |     function PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+105 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+106 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+107 |     procedure PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+108 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+109 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+110 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+111 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+112 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+113 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+114 |     procedure PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+115 |       generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+116 |         GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+117 |         GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+118 |         GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+119 |       );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+120 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+121 |     procedure PARITY is new uninstantiated_subprogram_name [name1, name2];
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+122 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+123 |     procedure PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+124 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+125 |   begin
+<class 'vsg.token.block_statement.begin_keyword'>
+--------------------------------------------------------------------------------
+126 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+127 |   end block;
+<class 'vsg.token.block_statement.end_keyword'>
+<class 'vsg.token.block_statement.end_block_keyword'>
+<class 'vsg.token.block_statement.semicolon'>
+--------------------------------------------------------------------------------
+128 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+129 | end architecture RTL;
 <class 'vsg.token.architecture_body.end_keyword'>
 <class 'vsg.token.architecture_body.end_architecture_keyword'>
 <class 'vsg.token.architecture_body.architecture_simple_name'>
 <class 'vsg.token.architecture_body.semicolon'>
+--------------------------------------------------------------------------------
+130 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+131 | package my_package is
+<class 'vsg.token.package_declaration.package_keyword'>
+<class 'vsg.token.package_declaration.identifier'>
+<class 'vsg.token.package_declaration.is_keyword'>
+--------------------------------------------------------------------------------
+132 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+133 |   function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+134 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+135 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+136 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+137 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+138 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+139 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+140 |   function PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+141 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+142 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+143 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+144 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+145 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+146 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+147 |   function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer];
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+148 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+149 |   function PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+150 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+151 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+152 |   procedure PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+153 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+154 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+155 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+156 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+157 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+158 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+159 |   procedure PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+160 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+161 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+162 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+163 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+164 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+165 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+166 |   procedure PARITY is new uninstantiated_subprogram_name [name1, name2];
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+167 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+168 |   procedure PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+169 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+170 | end package;
+<class 'vsg.token.package_declaration.end_keyword'>
+<class 'vsg.token.package_declaration.end_package_keyword'>
+<class 'vsg.token.package_declaration.semicolon'>
+--------------------------------------------------------------------------------
+171 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+172 | package body my_package is
+<class 'vsg.token.package_body.package_keyword'>
+<class 'vsg.token.package_body.body_keyword'>
+<class 'vsg.token.package_body.package_simple_name'>
+<class 'vsg.token.package_body.is_keyword'>
+--------------------------------------------------------------------------------
+173 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+174 |   function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+175 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+176 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+177 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+178 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+179 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+180 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+181 |   function PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+182 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+183 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+184 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+185 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+186 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+187 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+188 |   function PARITY is new uninstantiated_subprogram_name [name1, name2 return integer];
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+189 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+190 |   function PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.function_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+191 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+192 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+193 |   procedure PARITY is new uninstantiated_subprogram_name [name1, name2 return integer]
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.return_keyword'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+--------------------------------------------------------------------------------
+194 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+195 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+196 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+197 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+198 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+199 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+200 |   procedure PARITY is new uninstantiated_subprogram_name
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+--------------------------------------------------------------------------------
+201 |     generic map (
+<class 'vsg.token.generic_map_aspect.generic_keyword'>
+<class 'vsg.token.generic_map_aspect.map_keyword'>
+<class 'vsg.token.generic_map_aspect.open_parenthesis'>
+--------------------------------------------------------------------------------
+202 |       GEN1 => 3,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+203 |       GEN2 => 4,
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+<class 'vsg.token.association_list.comma'>
+--------------------------------------------------------------------------------
+204 |       GEN5 => 6
+<class 'vsg.token.association_element.formal_part'>
+<class 'vsg.token.association_element.assignment'>
+<class 'vsg.token.association_element.actual_part'>
+--------------------------------------------------------------------------------
+205 |     );
+<class 'vsg.token.generic_map_aspect.close_parenthesis'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+206 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+207 |   procedure PARITY is new uninstantiated_subprogram_name [name1, name2];
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.signature.open_bracket'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.comma'>
+<class 'vsg.token.type_mark.name'>
+<class 'vsg.token.signature.close_bracket'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+208 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+209 |   procedure PARITY is new uninstantiated_subprogram_name;
+<class 'vsg.token.subprogram_kind.procedure_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.identifier'>
+<class 'vsg.token.subprogram_instantiation_declaration.is_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.new_keyword'>
+<class 'vsg.token.subprogram_instantiation_declaration.uninstantiated_subprogram_name'>
+<class 'vsg.token.subprogram_instantiation_declaration.semicolon'>
+--------------------------------------------------------------------------------
+210 |
+<class 'vsg.parser.blank_line'>
+--------------------------------------------------------------------------------
+211 | end package body;
+<class 'vsg.token.package_body.end_keyword'>
+<class 'vsg.token.package_body.end_package_keyword'>
+<class 'vsg.token.package_body.end_body_keyword'>
+<class 'vsg.token.package_body.semicolon'>
