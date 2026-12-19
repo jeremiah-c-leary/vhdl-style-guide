@@ -2,8 +2,6 @@
 
 from vsg import deprecated_rule
 
-lTokens = []
-
 
 class rule_018(deprecated_rule.Rule):
     """
