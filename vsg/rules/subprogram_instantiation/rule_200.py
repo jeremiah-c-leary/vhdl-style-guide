@@ -9,7 +9,7 @@ lTokens.append(token.subprogram_instantiation_declaration.uninstantiated_subprog
 
 class rule_200(blank_line_below_line_ending_with_token):
     """
-    This rule checks for blank lines below the subprogram instantiation.
+    This rule checks for blank lines below the instantiated subprogram name.
 
     |configuring_blank_lines_link|
 

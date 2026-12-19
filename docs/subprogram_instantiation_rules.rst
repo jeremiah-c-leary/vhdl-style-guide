@@ -213,7 +213,7 @@ subprogram_instantiation_200
 
 |phase_3| |error| |blank_line|
 
-This rule checks for blank lines below the subprogram instantiation.
+This rule checks for blank lines below the instantiated subprogram name.
 
 |configuring_blank_lines_link|
 

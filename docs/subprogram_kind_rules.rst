@@ -14,7 +14,7 @@ This rule checks the indent of the **procedure** keyword.
 
 .. code-block:: vhdl
 
-   library ieee;
+   package my_pkg is
 
      procedure my_proc is new my_generic_proc
 
@@ -22,7 +22,7 @@ This rule checks the indent of the **procedure** keyword.
 
 .. code-block:: vhdl
 
-   library ieee;
+   package my_pkg is
 
    procedure my_proc is new my_generic_proc
 

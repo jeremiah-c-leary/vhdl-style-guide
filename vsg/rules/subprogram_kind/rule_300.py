@@ -15,7 +15,7 @@ class rule_300(token_indent):
 
     .. code-block:: vhdl
 
-       library ieee;
+       package my_pkg is
 
          procedure my_proc is new my_generic_proc
 
@@ -23,7 +23,7 @@ class rule_300(token_indent):
 
     .. code-block:: vhdl
 
-       library ieee;
+       package my_pkg is
 
        procedure my_proc is new my_generic_proc
     """
