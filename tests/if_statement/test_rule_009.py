@@ -27,7 +27,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.name, "if")
         self.assertEqual(oRule.identifier, "009")
 
-        lExpected = [25, 26, 29, 30, 39, 50]
+        lExpected = [25, 26, 29, 30, 39, 50, 56, 60, 67]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))

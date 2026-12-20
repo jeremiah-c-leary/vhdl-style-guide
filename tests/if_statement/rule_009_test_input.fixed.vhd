@@ -51,6 +51,23 @@ begin
       b <= '1';
     end if;
 
+    if (a = '1') and
+       (b = '1')
+    then
+      null;
+    elsif (c = '1') and
+          (d = '1')
+    then
+      null;
+    end if;
+
+    if (a = '1') and
+       ((b = '1') or
+        ((c = '1') and
+         (d = '1'))) then
+      null;
+    end if;
+
   end process;
 
 end architecture RTL;
