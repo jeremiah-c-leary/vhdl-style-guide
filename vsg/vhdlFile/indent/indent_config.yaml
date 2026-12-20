@@ -290,10 +290,6 @@ indent:
             function_keyword:
                 token : current
                 after : current
-        interface_incomplete_type_declaration:
-            type_keyword:
-                token : current
-                after : current
         interface_package_declaration:
             package_keyword:
                 token : current
@@ -304,6 +300,10 @@ indent:
                 after : current
         interface_signal_declaration:
             signal_keyword:
+                token : current
+                after : current
+        interface_type_declaration:
+            type_keyword:
                 token : current
                 after : current
         interface_unknown_declaration:

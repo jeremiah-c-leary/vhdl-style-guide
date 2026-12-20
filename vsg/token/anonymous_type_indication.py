@@ -5,16 +5,16 @@ from vsg import parser
 
 class type_keyword(parser.keyword):
     """
-    unique_id = interface_incomplete_type_declaration : type_keyword
+    unique_id = anonymous_type_indication : type_keyword
     """
 
     def __init__(self, sString):
         super().__init__(sString)
 
 
-class identifier(parser.identifier):
+class is_keyword(parser.keyword):
     """
-    unique_id = interface_incomplete_type_declaration : identifier
+    unique_id = anonymous_type_indication : is_keyword
     """
 
     def __init__(self, sString):

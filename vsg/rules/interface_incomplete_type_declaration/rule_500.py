@@ -4,7 +4,7 @@ from vsg import token
 from vsg.rules import token_case
 
 lTokens = []
-lTokens.append(token.interface_incomplete_type_declaration.type_keyword)
+lTokens.append(token.interface_type_declaration.type_keyword)
 
 
 class rule_500(token_case):
