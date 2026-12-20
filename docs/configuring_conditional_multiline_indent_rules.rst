@@ -143,6 +143,17 @@ Example: |align_when_keywords| set to |default_yes|
              sig_c and sig_d when input = "0010" else
              '0';
 
+By default, :code:`conditional_waveforms_100` requires exactly one space before :code:`when`.
+To allow the extra spaces that :code:`concurrent_009` inserts for alignment while still requiring at least one space, use the following configuration.
+
+.. code-block:: yaml
+
+   rule:
+     concurrent_009:
+       align_when_keywords: 'yes'
+     conditional_waveforms_100:
+       number_of_spaces: '1+'
+
 Example: |wrap_at_when| set to |default_yes|
 ############################################
 
