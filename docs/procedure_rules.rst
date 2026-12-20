@@ -363,31 +363,11 @@ This rule checks the procedure designator exists in the closing of the procedure
 procedure_100
 #############
 
-|phase_2| |error| |whitespace|
+This rule was deprecated and replaced with the following rules:
 
-This rule checks for a single space between the following procedure elements:  **procedure** keyword, procedure designator, open parenthesis, close parenthesis, and **is** keywords.
-
-|configuring_whitespace_rules_link|
-
-**Violation**
-
-.. code-block:: vhdl
-
-   procedure    average_samples    (
-       constant a : in integer;
-       signal d : out std_logic
-     )    is
-   procedure    average_samples      is
-
-**Fix**
-
-.. code-block:: vhdl
-
-   procedure average_samples (
-       constant a : in integer;
-       signal d : out std_logic
-     ) is
-   procedure average_samples is
+* :ref:`procedure_102`
+* :ref:`procedure_103`
+* :ref:`subprogram_body_100`
 
 procedure_101
 #############
@@ -413,6 +393,54 @@ This rule checks for a single space between the **end** and **procedure** keywor
    end procedure average_samples;
    end procedure;
    end average_samples;
+
+procedure_102
+#############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space between the **procedure** keyword and the procedure designator.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   procedure    average_samples is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   procedure average_samples is
+
+procedure_103
+#############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space between the procedure designator and the open parenthesis.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   procedure average_samples    (
+       constant a : in integer;
+       signal d : out std_logic
+     )    is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   procedure average_samples (
+       constant a : in integer;
+       signal d : out std_logic
+     ) is
 
 procedure_200
 #############
