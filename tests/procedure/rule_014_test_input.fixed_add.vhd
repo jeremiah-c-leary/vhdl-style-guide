@@ -41,6 +41,24 @@ architecture rtl of fifo is
   begin
   end proc;
 
+  procedure first_outer is
+    procedure first_inner is
+    begin
+      null;
+    end procedure first_inner;
+  begin
+    first_inner;
+  end procedure first_outer;
+
+  procedure second_outer is
+    procedure second_inner is
+    begin
+      null;
+    end procedure second_inner;
+  begin
+    second_inner;
+  end procedure second_outer;
+
 begin
 
 end architecture rtl;

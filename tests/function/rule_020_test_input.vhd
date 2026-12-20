@@ -45,4 +45,22 @@ package body fifo_pkg is
   begin
   end procedure;
 
+  function first_outer return integer is
+    function first_inner return integer is
+    begin
+      return 5;
+    end function;
+  begin
+    return first_inner;
+  end function;
+
+  function second_outer return integer is
+    function second_inner return integer is
+    begin
+      return 5;
+    end function second_inner;
+  begin
+    return second_inner;
+  end function second_outer;
+
 end package body fifo_pkg;

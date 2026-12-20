@@ -516,3 +516,18 @@ def get_index_of_matching_close_paren(iToken, lTokens):
             if lTokens[iIndex].iId == lTokens[iToken].iId:
                 return iIndex
     return None
+
+
+def extract_subprogram_designator_tokens(lToi, bRemove):
+    lReturn = []
+    for oToi in lToi:
+        iStart = oToi.get_index_of_last_token_matching(token.subprogram_body.end_keyword)
+        iEnd = oToi.get_index_of_last_token_matching(token.subprogram_body.semicolon)
+        myToi = oToi.extract_tokens(iStart, iEnd)
+        if bRemove:
+            myToi = myToi.extract_token_and_n_tokens_before_it(token.subprogram_body.designator, 1)
+        if myToi is not None:
+            lReturn.append(myToi)
+
+    # Nested bodies close in a different order than they open. Updates run in reverse source order.
+    return sorted(lReturn, key=lambda oToi: oToi.get_start_index())
