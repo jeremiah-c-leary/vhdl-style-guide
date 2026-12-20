@@ -9,7 +9,7 @@ lTokens.append(function_specification.designator)
 
 class rule_104(Rule):
     """
-    This rule checks for a single space after function designator.
+    This rule checks for a single space after the function designator.
 
     |configuring_whitespace_rules_link|
 

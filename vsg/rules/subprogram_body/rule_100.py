@@ -19,11 +19,15 @@ class rule_100(Rule):
 
        function overflow (a: integer) return integer     is
 
+       procedure average_samples    is
+
     **Fix**
 
     .. code-block:: vhdl
 
        function overflow (a: integer) return integer is
+
+       procedure average_samples    is
     """
 
     def __init__(self):

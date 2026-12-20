@@ -18,11 +18,15 @@ This rule checks for a single space before the **is** keyword in a subprogram bo
 
    function overflow (a: integer) return integer     is
 
+   procedure average_samples    is
+
 **Fix**
 
 .. code-block:: vhdl
 
    function overflow (a: integer) return integer is
+
+   procedure average_samples    is
 
 subprogram_body_201
 ###################

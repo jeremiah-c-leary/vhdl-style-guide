@@ -469,7 +469,7 @@ function_103
 
 |phase_2| |error| |whitespace|
 
-This rule checks for a single space between **function** keyword and the function designator.
+This rule checks for a single space between the **function** keyword and the function designator.
 
 |configuring_whitespace_rules_link|
 
@@ -490,7 +490,7 @@ function_104
 
 |phase_2| |error| |whitespace|
 
-This rule checks for a single space after function designator.
+This rule checks for a single space after the function designator.
 
 |configuring_whitespace_rules_link|
 

@@ -9,7 +9,7 @@ lTokens.append([function_specification.function_keyword, function_specification.
 
 class rule_103(Rule):
     """
-    This rule checks for a single space between **function** keyword and the function designator.
+    This rule checks for a single space between the **function** keyword and the function designator.
 
     |configuring_whitespace_rules_link|
 
