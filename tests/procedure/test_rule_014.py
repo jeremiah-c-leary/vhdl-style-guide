@@ -26,7 +26,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.identifier, "014")
         self.assertEqual(oRule.groups, ["structure", "structure::optional"])
 
-        lExpected = [10, 33]
+        lExpected = [10, 33, 48, 51]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
@@ -52,7 +52,7 @@ class test_rule(unittest.TestCase):
         oRule = procedure.rule_014()
         oRule.action = "remove"
 
-        lExpected = [6, 42]
+        lExpected = [6, 42, 57, 60]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
