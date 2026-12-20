@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from vsg.token import procedure_specification
 from vsg.rules.whitespace_between_token_pairs import Rule
+from vsg.token import procedure_specification
 
 lTokens = []
 lTokens.append([procedure_specification.procedure_keyword, procedure_specification.designator])

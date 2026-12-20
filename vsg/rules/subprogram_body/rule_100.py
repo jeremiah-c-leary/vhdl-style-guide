@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from vsg.token import subprogram_body
 from vsg.rules.whitespace_before_token import Rule
+from vsg.token import subprogram_body
 
 lTokens = []
 lTokens.append(subprogram_body.is_keyword)

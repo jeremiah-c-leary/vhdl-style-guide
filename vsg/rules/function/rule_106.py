@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from vsg.token import function_specification
 from vsg.rules.whitespace_after_token import Rule
+from vsg.token import function_specification
 
 lTokens = []
 lTokens.append(function_specification.return_keyword)
