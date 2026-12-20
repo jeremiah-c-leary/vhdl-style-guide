@@ -96,13 +96,13 @@ end architecture RTL;
 package FIFO_PKG is
 
   function AVERAGE_SAMPLES (constant a : in integer;
-                             signal b  : in std_logic;
-                             file d    : text) return integer;
+                            signal b   : in std_logic;
+                            file d     : text) return integer;
 
   -- Violations below this line
 
   function AVERAGE_SAMPLES (constant a : in integer;
-                             signal b : in std_logic;
-                             variable ccc : in std_logic) return integer;
+                            signal b : in std_logic;
+                            variable ccc : in std_logic) return integer;
 
 end package FIFO_PKG;
