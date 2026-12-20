@@ -13,6 +13,8 @@ architecture RTL of FIFO is
 
   signal slv : std_logic_vector(integer_range_subtype);
 
+  signal slv : std_logic_vector(CONST(0) - 1 downto 0);
+
   signal slv : std_logic_vector(open);
 
   signal slv : std_logic_vector(open) bus;
