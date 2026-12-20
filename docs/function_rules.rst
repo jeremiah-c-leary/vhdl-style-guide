@@ -500,6 +500,33 @@ This rule checks the indent of the closing parenthesis if it is on its own line.
      e : std_logic
    ) return integer is
 
+function_400
+############
+
+|phase_5| |error| |alignment|
+
+This rule checks the alignment of the colon for each parameter in the function declaration.
+
+|configuring_keyword_alignment_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+     function average_samples (
+       constant a : in integer;
+       signal d : out std_logic
+     ) return std_logic;
+
+**Fix**
+
+.. code-block:: vhdl
+
+     function average_samples (
+       constant a : in integer;
+       signal d   : out std_logic
+     ) return std_logic;
+
 function_501
 ############
 
