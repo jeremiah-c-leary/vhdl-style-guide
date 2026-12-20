@@ -505,7 +505,7 @@ function_400
 
 |phase_5| |error| |alignment|
 
-This rule checks the alignment of the colon for each parameter in the function declaration.
+This rule checks the alignment of the colon for each parameter in the function specification.
 
 |configuring_keyword_alignment_rules_link|
 

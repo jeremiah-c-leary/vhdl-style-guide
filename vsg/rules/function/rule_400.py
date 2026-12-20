@@ -13,7 +13,7 @@ lAlign.append(token.interface_unknown_declaration.colon)
 
 class rule_400(align_tokens_in_region_between_tokens):
     """
-    This rule checks the alignment of the colon for each parameter in the function declaration.
+    This rule checks the alignment of the colon for each parameter in the function specification.
 
     |configuring_keyword_alignment_rules_link|
 
