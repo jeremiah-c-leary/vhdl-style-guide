@@ -33,6 +33,30 @@ class test_rule(unittest.TestCase):
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
 
+    def test_function_after_procedure_declaration(self):
+        oFile = vhdlFile.vhdlFile(
+            [
+                "package pkg is",
+                "  procedure proc;",
+                "end package pkg;",
+                "package body pkg is",
+                "  function func return integer is",
+                "    variable v : natural;",
+                "    constant c   : natural;",
+                "  begin",
+                "    return 0;",
+                "  end function func;",
+                "end package body pkg;",
+            ],
+        )
+        oRule = function.rule_012()
+        oRule.analyze(oFile)
+        self.assertEqual([7], utils.extract_violation_lines_from_violation_object(oRule.violations))
+
+        oRule.clear_violations()
+        oRule.fix(oFile)
+        self.assertEqual("    constant c : natural;", oFile.get_lines()[7])
+
     def test_fix_rule_012(self):
         oRule = function.rule_012()
 
