@@ -8,7 +8,7 @@ subprogram_body_100
 
 |phase_2| |error| |whitespace|
 
-This rule checks for a single space before the **is** keyword in a subprogram specification.
+This rule checks for a single space before the **is** keyword in a subprogram body.
 
 |configuring_whitespace_rules_link|
 

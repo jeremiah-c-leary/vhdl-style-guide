@@ -9,7 +9,7 @@ lTokens.append(subprogram_body.is_keyword)
 
 class rule_100(Rule):
     """
-    This rule checks for a single space before the **is** keyword in a subprogram specification.
+    This rule checks for a single space before the **is** keyword in a subprogram body.
 
     |configuring_whitespace_rules_link|
 
