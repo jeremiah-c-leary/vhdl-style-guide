@@ -965,6 +965,7 @@ Rules Enforcing Keyword Alignment
 * `entity_018 <entity_rules.html#entity-018>`_
 * `entity_020 <entity_rules.html#entity-020>`_
 * `function_012 <function_rules.html#function-012>`_
+* `function_400 <function_rules.html#function-400>`_
 * `generate_401 <generate_rules.html#generate-401>`_
 * `generate_403 <generate_rules.html#generate-403>`_
 * `generate_405 <generate_rules.html#generate-405>`_

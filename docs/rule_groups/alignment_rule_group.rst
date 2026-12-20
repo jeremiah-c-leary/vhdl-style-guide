@@ -33,6 +33,7 @@ Rules Enforcing Alignment Rule Group
 * `entity_020 <../entity_rules.html#entity-020>`_
 * `function_012 <../function_rules.html#function-012>`_
 * `function_015 <../function_rules.html#function-015>`_
+* `function_400 <../procedure_rules.html#function-400>`_
 * `generate_400 <../generate_rules.html#generate-400>`_
 * `generate_401 <../generate_rules.html#generate-401>`_
 * `generate_402 <../generate_rules.html#generate-402>`_
