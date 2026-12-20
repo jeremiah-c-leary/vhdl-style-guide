@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from vsg import parser, violation
+from vsg import parser, token, violation
 from vsg.rule_group import alignment
 from vsg.rules import alignment_utils, utils as rules_utils
 from vsg.vhdlFile import utils
@@ -56,6 +56,10 @@ class multiline_alignment_between_tokens(alignment.Rule):
             oToi.set_meta_data("iFirstLineIndent", iFirstLineIndent)
             oToi.set_meta_data("iAssignColumn", iAssignColumn)
             oToi.set_meta_data("bStartsWithParen", alignment_utils.starts_with_paren(lTokens))
+            if _then_starts_line(lTokens):
+                oFirst = oFile.get_tokens_from_line(iLine).get_tokens()[0]
+                sThenIndent = oFirst.get_value() if isinstance(oFirst, parser.whitespace) else ""
+                oToi.set_meta_data("sThenIndent", sThenIndent)
             lReturn.append(oToi)
 
         return lReturn
@@ -143,17 +147,19 @@ class multiline_alignment_between_tokens(alignment.Rule):
                     self.override,
                 )
             elif align_paren(self) and not align_left(self):
+                # In an if condition, align directly after each opening parenthesis.
+                bIfCondition = isinstance(lTokens[-1], token.if_statement.then_keyword)
                 dExpectedIndent = _analyze_align_left_no_align_paren_yes(
                     iFirstLine,
                     iLastLine,
                     lParens,
                     dActualIndent,
-                    self.indent_size,
+                    1 if bIfCondition else self.indent_size,
                     bStartsWithParen,
                     iAssignColumn,
                     iFirstTokenLength,
                     self.bIgnoreStartParen,
-                    self.iIndentAfterParen,
+                    0 if bIfCondition else self.iIndentAfterParen,
                 )
             elif align_paren(self) and align_left(self):
                 dExpectedIndent = _analyze_align_paren_yes_align_left_yes(
@@ -182,6 +188,9 @@ class multiline_alignment_between_tokens(alignment.Rule):
             if self.indent_style == "smart_tabs":
                 alignment_utils.convert_expected_indent_to_smart_tab(dExpectedIndent, self.indent_size, iFirstLineIndent)
 
+            if _then_starts_line(lTokens):
+                dExpectedIndent[iLastLine] = oToi.get_meta_data("sThenIndent")
+
             for iLine in range(iFirstLine, iLastLine + 1):
                 if dActualIndent[iLine] is None:
                     continue
@@ -200,6 +209,10 @@ class multiline_alignment_between_tokens(alignment.Rule):
             rules_utils.insert_new_whitespace(lTokens, 0, dAction["column"])
 
         oViolation.set_tokens(lTokens)
+
+
+def _then_starts_line(lTokens):
+    return isinstance(lTokens[-1], token.if_statement.then_keyword) and utils.does_token_start_line(len(lTokens) - 1, lTokens)
 
 
 def align_paren(self):
