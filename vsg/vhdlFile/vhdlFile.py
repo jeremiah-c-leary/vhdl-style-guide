@@ -178,6 +178,8 @@ class vhdlFile:
             iEnd = oUpdate.oTokens.iEndIndex
             lMyTokens = remove_beginning_of_file_tokens(lTokens)
             self.lAllObjects[iStart:iEnd] = lMyTokens
+            if bUpdateMap:
+                validate_that_comments_are_at_end_of_line(self.lAllObjects, iStart, iStart + len(lMyTokens))
         if bUpdateMap:
             self.oTokenMap = process_tokens(self.lAllObjects)
 
@@ -683,12 +685,37 @@ def check_for_close_parenthesis(oToken, iToken, lTokens, lOpenParens):
             pass
 
 
+def validate_that_comments_are_at_end_of_line(lTokens, iStart, iEnd):
+    while iStart > 0 and not utils.token_is_carriage_return(lTokens[iStart - 1]):
+        iStart -= 1
+
+    while iEnd < len(lTokens) and not utils.token_is_carriage_return(lTokens[iEnd]):
+        iEnd += 1
+
+    for iToken in range(iStart, iEnd):
+        if isinstance(lTokens[iToken], parser.comment) and not utils.is_next_token("\n", iToken, lTokens):
+            move_comment_to_end_of_line(iToken, lTokens)
+
+
+def move_comment_to_end_of_line(iComment, lTokens):
+    # Get the comment token. If there is a whitespace token after the comment, get that as well.
+    oComment = lTokens.pop(iComment)
+    if isinstance(lTokens[iComment], parser.whitespace):
+        oWhitespaceToken = lTokens.pop(iComment)
+    else:
+        oWhitespaceToken = None
+
+    # Insert the comment token (and the whitespace token) if applicable at the end of the line.
+    for iIndex in range(iComment, len(lTokens)):
+        if isinstance(lTokens[iIndex], parser.carriage_return):
+            lTokens.insert(iIndex, oComment)
+            if oWhitespaceToken is not None:
+                lTokens.insert(iIndex, oWhitespaceToken)
+            break
+
+
 def remove_beginning_of_file_tokens(lTokens):
-    lReturn = []
-    for oToken in lTokens:
-        if not isinstance(oToken, parser.beginning_of_file):
-            lReturn.append(oToken)
-    return lReturn
+    return [oToken for oToken in lTokens if not isinstance(oToken, parser.beginning_of_file)]
 
 
 def assign_token_of_addition_operator_that_can_be_either_unary_and_binary(iToken, lTokens, sValue, dTokenTypes):
