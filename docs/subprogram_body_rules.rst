@@ -3,6 +3,31 @@
 Subprogram Body Rules
 ---------------------
 
+subprogram_body_100
+###################
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space before the **is** keyword in a subprogram body.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return integer     is
+
+   procedure average_samples    is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return integer is
+
+   procedure average_samples    is
+
 subprogram_body_201
 ###################
 

@@ -38,12 +38,12 @@ This rule checks the indentation of the **function** keyword.
 function_002
 ############
 
-This rule has been merged into `function_100 <function_rules.html#function-100>`_.
+This rule has been superseded by `function_103 <function_rules.html#function-103>`_.
 
 function_003
 ############
 
-This rule has been merged into `function_100 <function_rules.html#function-100>`_.
+This rule has been superseded by `function_104 <function_rules.html#function-104>`_.
 
 function_004
 ############
@@ -409,23 +409,14 @@ This rule checks the function designator exists in the closing of the function s
 function_100
 ############
 
-|phase_2| |error| |whitespace|
+This rule was deprecated and replaced with the following rules:
 
-This rule checks for a single space between the following function elements:  **function** keyword, function designator, open parenthesis, close parenthesis, **return** keyword, return type and **is** keyword.
-
-|configuring_whitespace_rules_link|
-
-**Violation**
-
-.. code-block:: vhdl
-
-   function     overflow    (a: integer)     return     integer    is
-
-**Fix**
-
-.. code-block:: vhdl
-
-   function overflow (a: integer) return integer is
+* :ref:`function_102`
+* :ref:`function_103`
+* :ref:`function_104`
+* :ref:`function_105`
+* :ref:`function_106`
+* :ref:`subprogram_body_100`
 
 function_101
 ############
@@ -451,6 +442,111 @@ This rule checks for a single space between the **end** and **function** keyword
    end function overflow;
    end function;
    end overflow;
+
+function_102
+############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space between the **pure**/**impure** keyword and the **function** keyword.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   pure    function overflow (a: integer) return integer is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   pure function overflow (a: integer) return integer is
+
+function_103
+############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space between the **function** keyword and the function designator.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   function     overflow (a: integer) return integer is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return integer is
+
+function_104
+############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space after the function designator.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   function overflow      (a: integer) return integer is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return integer is
+
+function_105
+############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space between the close parenthesis and **return** keyword in a function specification.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer)     return integer is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return integer is
+
+function_106
+############
+
+|phase_2| |error| |whitespace|
+
+This rule checks for a single space after the **return** keyword in a function specification.
+
+|configuring_whitespace_rules_link|
+
+**Violation**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return     integer is
+
+**Fix**
+
+.. code-block:: vhdl
+
+   function overflow (a: integer) return integer is
 
 function_201
 ############
