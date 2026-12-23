@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import codecs
 import os
 import pathlib
 import shutil
@@ -78,6 +79,21 @@ class testMain(unittest.TestCase):
 
         # check encoding after fixing
         self.check_file_encoding(test_file, "iso-8859-1")
+
+    @mock.patch("sys.stdout")
+    def test_utf_8_with_byte_order_mark(self, mock_stdout):
+        test_file = pathlib.Path(self._tmpdir.name) / "bom.vhd"
+        test_file.write_bytes(codecs.BOM_UTF8 + b"ENTITY foo IS\nEND ENTITY foo;\n")
+
+        sys.argv = ["vsg", "--fix", "-f", str(test_file), "-p 1"]
+
+        try:
+            __main__.main()
+        except SystemExit as e:
+            self.assertEqual(e.code, 0)
+
+        # the file is fixed and keeps its byte order mark
+        self.assertEqual(test_file.read_bytes().replace(b"\r\n", b"\n"), codecs.BOM_UTF8 + b"entity foo is\nend entity foo;\n")
 
     def test_encoding_check(self):
         iso8859_test_file = os.path.join("tests", "vsg", "file_encodings", "iso-8859-1_encoded.vhd")
