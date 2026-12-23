@@ -34,3 +34,17 @@ entity ex_nty is
     rst_i : in    std_logic;                   -- Port comment
     clk_i : in    std_logic);                  -- Clk
 end ex_nty;
+
+entity ex_nty is
+  generic (
+    g_AAA : boolean := true;  -- Generic comment
+    g_BBB : boolean := true;  /* Generic comment
+                                 second line
+                              */
+    g_CCC : boolean := true); -- Generic comment
+  port (
+    rst_i : in    std_logic;  /* Port comment
+                                 second line */
+    en_i  : in    std_logic;  -- Port comment
+    clk_i : in    std_logic); -- Port comment
+end ex_nty;

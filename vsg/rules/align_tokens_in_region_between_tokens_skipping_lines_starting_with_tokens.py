@@ -4,6 +4,7 @@
 from vsg import parser, token, violation
 from vsg.rule_group import alignment
 from vsg.rules import alignment_utils, utils as rules_utils
+from vsg.token import delimited_comment
 from vsg.vhdlFile import utils
 
 
@@ -73,6 +74,8 @@ class align_tokens_in_region_between_tokens_skipping_lines_starting_with_tokens(
             iMaxColumn = 0
             iLeftColumn = 0
             bEndGroupAtEndOfLine = False
+            bInDelimitedComment = False
+            bDelimitedCommentLine = False
             dAnalysis = {}
 
             for iIndex in range(0, len(lTokens)):
@@ -107,13 +110,21 @@ class align_tokens_in_region_between_tokens_skipping_lines_starting_with_tokens(
                     bEndGroupAtEndOfLine = False
                     dAnalysis = self._check_for_violations(dAnalysis, oFile)
 
+                if isinstance(oToken, delimited_comment.beginning):
+                    bInDelimitedComment = True
+                elif isinstance(oToken, delimited_comment.ending):
+                    bInDelimitedComment = False
+
                 if isinstance(oToken, parser.comment):
                     iLeftColumn -= lTokens[iIndex].length()
                     if isinstance(lTokens[iIndex - 1], parser.whitespace):
                         iLeftColumn -= lTokens[iIndex - 1].length()
+                elif isinstance(oToken, delimited_comment.text):
+                    iLeftColumn -= lTokens[iIndex].length()
 
                 if isinstance(oToken, parser.carriage_return):
-                    iMaxColumn = max(iMaxColumn, iLeftColumn)
+                    if not bDelimitedCommentLine:
+                        iMaxColumn = max(iMaxColumn, iLeftColumn)
                     iLeftColumn = 0
 
                     iLine += 1
@@ -123,6 +134,12 @@ class align_tokens_in_region_between_tokens_skipping_lines_starting_with_tokens(
 
                     if bSkip:
                         bSkip = False
+
+                    # The lines after the first line of a multiline delimited comment are part of the comment
+                    bDelimitedCommentLine = bInDelimitedComment
+                    if bDelimitedCommentLine:
+                        bSkip = True
+                        continue
 
                     for oSkip in self.lSkip:
                         if utils.are_next_consecutive_token_types([parser.whitespace, oSkip], iIndex + 1, lTokens) or utils.are_next_consecutive_token_types(
