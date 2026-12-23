@@ -792,10 +792,17 @@ def read_vhdlfile(sFileName, bIncludeEncoding=False):
             return _read(sys.stdin), None
     try:
         with open(sFileName, encoding="utf-8") as oFile:
-            if bIncludeEncoding:
-                return _read(oFile), None, "utf-8"
-            else:
-                return _read(oFile), None
+            lLines = _read(oFile)
+        sEncoding = "utf-8"
+        if lLines and lLines[0].startswith("\ufeff"):
+            # A byte order mark is not part of the VHDL code.  The "utf-8-sig"
+            # codec adds it back when the file is written.
+            lLines[0] = lLines[0][1:]
+            sEncoding = "utf-8-sig"
+        if bIncludeEncoding:
+            return lLines, None, sEncoding
+        else:
+            return lLines, None
     except UnicodeDecodeError:
         with open(sFileName, encoding="ISO-8859-1") as oFile:
             if bIncludeEncoding:
