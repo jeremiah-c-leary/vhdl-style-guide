@@ -227,6 +227,7 @@ procedure_call_401
 |phase_5| |error| |alignment|
 
 This rule checks the alignment of :code:`=>` keywords in procedure calls.
+Lines containing parts of multiple arguments are not aligned.
 
 |configuring_keyword_alignment_rules_link|
 

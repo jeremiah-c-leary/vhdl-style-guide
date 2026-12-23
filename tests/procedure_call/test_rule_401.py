@@ -28,7 +28,7 @@ class test_rule(unittest.TestCase):
         self.assertEqual(oRule.identifier, "401")
         self.assertEqual(oRule.groups, ["alignment"])
 
-        lExpected = [20, 21, 23, 29, 31, 32]
+        lExpected = [20, 21, 23, 29, 31, 32, 48]
 
         oRule.analyze(self.oFile)
         self.assertEqual(lExpected, utils.extract_violation_lines_from_violation_object(oRule.violations))
